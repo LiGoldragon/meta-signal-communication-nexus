@@ -1,0 +1,46 @@
+Signal
+[ signal_communication_nexus:[ Target Diagnostic ] ]
+[ Configure.Set
+  Show ]
+[ Configured.Set
+  Shown.Configuration
+  ConfigureRefused.ConfigurationRefusal ]
+[ NodeLimit.Integer
+  DepthLimit.Integer
+  TextBudget.{ NodeLimit DepthLimit }
+  Credential.String           ; the entry the account's secret is kept in
+  SecretReader.String         ; the program that reads the entry
+  Living.String               ; his Matrix user id, whom every post reaches
+  Device.String               ; the device the Nexus signs in as
+  FlowProgram.String          ; the program his words are delivered through
+  Listening.Integer           ; seconds one listen waits on the homeserver
+  CallTimeout.Integer         ; seconds a call may take beyond its own waiting
+  Pause.Integer               ; seconds before a failed listen is tried again
+  Choosing.[ Everyone
+             Listed.⟦ Target ⟧ ]
+  Unthreaded.Option<Target>   ; where his words in no thread go
+  Set.[ TextBudget
+        Credential
+        SecretReader
+        Living
+        Device
+        FlowProgram
+        Listening
+        CallTimeout
+        Pause
+        Choosing
+        Unthreaded ]
+  Configuration.{ Option<TextBudget>
+                  Option<Credential>
+                  Option<SecretReader>
+                  Option<Living>
+                  Option<Device>
+                  Option<FlowProgram>
+                  Option<Listening>
+                  Option<CallTimeout>
+                  Option<Pause>
+                  Option<Choosing>
+                  Option<Unthreaded> }
+  ConfigurationRefusal.[ InvalidTextBudget.TextBudget
+                         TranslatorSetting
+                         Unrecorded.Diagnostic ] ]

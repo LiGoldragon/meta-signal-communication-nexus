@@ -1,0 +1,32 @@
+# meta-signal-communication-nexus
+
+The Communication Nexus's meta wire contract: its configuration, set one value at a time, and the readout of what is recorded. The text budget is the translator's own setting, which the translator answers itself; every other setting is the Nexus's.
+
+Every type is generated from `ethos/signal.ethos` by Ethos Zero 32.2.2 into `src/generated/signal.rs`; the `generated` check regenerates it and refuses a committed file that differs. `Target` and `Diagnostic` are imported from `signal-communication-nexus`.
+
+## Inputs
+
+`Configure.Set` sets one value; `Show` asks for the whole configuration. `Set` is one of `TextBudget`, `Credential` (the entry the account's secret is kept in), `SecretReader`, `Living` (his Matrix user id), `Device`, `FlowProgram`, `Listening` (seconds one listen waits), `CallTimeout`, `Pause` (seconds before a failed listen is tried again), `Choosing.[ Everyone Listed.⟦ Target ⟧ ]` and `Unthreaded.Option<Target>` (where his words in no thread go).
+
+```datom
+Configure.Credential.«matrix.org/machine»
+Configure.Choosing.Listed.[ Faculty.{ Direction Code } Address.{ Mind communication Opus } ]
+Configure.Unthreaded.Some.Faculty.{ Direction System }
+Configure.Unthreaded.None
+Configure.Listening.30
+Show
+```
+
+## Outputs
+
+`Configured.Set` answers a `Configure` with the value recorded, `Shown.Configuration` answers `Show` with every setting as an `Option`, and `ConfigureRefused.ConfigurationRefusal` is `InvalidTextBudget.TextBudget`, `TranslatorSetting` or `Unrecorded.Diagnostic`.
+
+```datom
+Configured.Pause.10
+```
+
+The codec prints a bare symbol where a string has none of the characters that need guillemets (`«matrix.org/machine»` reads and prints as `matrix.org/machine`), and breaks a line that grows long; both forms read to the same value.
+
+## Features
+
+`datom` adds the Datom Codec derives to every type, and carries `signal/datom` and `signal-communication-nexus/datom`. `tests/datom_contract.rs` runs under it.
