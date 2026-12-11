@@ -1,5 +1,9 @@
 # Upgrades
 
+## 0.6.6 — on Signal Communication 0.6.7 (sa40)
+
+Repins Signal Communication to e6abe17 for inbox and reply verification. Meta vocabulary and greeting are unchanged.
+
 ## 0.6.5 — on Signal Communication 0.6.6 (g1eg)
 
 Repins Signal Communication to 01de7e7 for typed short message references. The meta vocabulary and greeting are unchanged.
