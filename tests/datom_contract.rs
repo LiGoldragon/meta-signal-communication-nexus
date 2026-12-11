@@ -3,9 +3,10 @@
 
 use datom_codec::{Actualizing, Budget, Composing, Datomizable, Potential};
 use meta_signal_communication_nexus::{
-    Argument, Choosing, Credential, Entry, Input, Listening, Output, Pause, Program, Renderer, Set,
-    Unthreaded,
+    Argument, Choosing, ConfigurationRefusal, Credential, Entry, Input, Listening, Output, Pause,
+    Program, Renderer, Set, Unthreaded,
 };
+use nexus::{Rejection, Unobserved};
 use protos::{Protosizable, ReaderBudget, Textualizable};
 use signal_communication_nexus::{Domain, Faculty, Role};
 
@@ -77,7 +78,7 @@ fn access_token_credential_round_trips_through_text() {
 fn listed_choosing_round_trips_through_text() {
     assert_canonical(
         "Configure.Choosing.Listed.[ { Code Communication } { Direction System } ]",
-        "Configure.Choosing.Listed.[ { Code Communication }\n                            { Direction System } ]",
+        "Configure.Choosing.Listed.[\n  { Code Communication }\n  { Direction System } ]",
         &Input::Configure(Set::Choosing(Choosing::Listed(vec![
             faculty("Code", "Communication"),
             faculty("Direction", "System"),
@@ -129,10 +130,44 @@ fn configured_pause_round_trips_through_text() {
 fn renderer_round_trips_through_text() {
     assert_canonical(
         "Configure.Renderer.{ /run/current-system/sw/bin/communication-render [ «{ default white 2 1600 4000 }» ] }",
-        "Configure.Renderer.{ /run/current-system/sw/bin/communication-render\n                     [ «{ default white 2 1600 4000 }» ] }",
+        "Configure.Renderer.{\n  /run/current-system/sw/bin/communication-render\n  [ «{ default white 2 1600 4000 }» ] }",
         &Input::Configure(Set::Renderer(Renderer {
             program: Program("/run/current-system/sw/bin/communication-render".into()),
             argument_vector: vec![Argument("{ default white 2 1600 4000 }".into())],
         })),
+    );
+}
+
+#[test]
+fn an_unsubmitted_call_round_trips_as_unobserved() {
+    assert_round_trip(
+        "Unobserved.Unsubmitted",
+        &Output::Unobserved(Unobserved::Unsubmitted),
+    );
+}
+
+#[test]
+fn an_unanswered_call_round_trips_as_unobserved() {
+    assert_round_trip(
+        "Unobserved.Unanswered",
+        &Output::Unobserved(Unobserved::Unanswered),
+    );
+}
+
+#[test]
+fn a_transport_rejection_round_trips_as_unobserved() {
+    for (text, rejection) in [
+        ("Unobserved.Rejected.Unadmitted", Rejection::Unadmitted),
+        ("Unobserved.Rejected.Undecodable", Rejection::Undecodable),
+    ] {
+        assert_round_trip(text, &Output::Unobserved(Unobserved::Rejected(rejection)));
+    }
+}
+
+#[test]
+fn a_translator_setting_refusal_remains_a_domain_refusal() {
+    assert_round_trip(
+        "ConfigureRefused.TranslatorSetting",
+        &Output::ConfigureRefused(ConfigurationRefusal::TranslatorSetting),
     );
 }

@@ -1,10 +1,12 @@
 Signal
-[ signal_communication_nexus:[ Faculty Diagnostic ] ]
+[ :signal_communication_nexus:[ Faculty Diagnostic ]
+  :nexus:[ Unobserved ] ]
 [ Configure.Set
   Show ]
 [ Configured.Set
   Shown.Configuration
-  ConfigureRefused.ConfigurationRefusal ]
+  ConfigureRefused.ConfigurationRefusal
+  Unobserved.Unobserved ]
 [ NodeLimit.Integer
   DepthLimit.Integer
   TextBudget.{ NodeLimit DepthLimit }

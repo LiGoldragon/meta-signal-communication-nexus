@@ -2,7 +2,7 @@
 
 The Communication Nexus's meta wire contract: its configuration, set one value at a time, and the readout of what is recorded. The text budget is the translator's own setting, which the translator answers itself; every other setting is the Nexus's.
 
-Every type is generated from `ethos/signal.ethos` by Ethos Zero 32.2.2 into `src/generated/signal.rs`; the `generated` check regenerates it and refuses a committed file that differs. `Faculty`, the faculty name alone `{ Role Domain }`, and `Diagnostic` are imported from `signal-communication-nexus`.
+Every type is generated from `ethos/signal.ethos` by Ethos Zero 36.0.0 into `src/generated/signal.rs`; the `generated` check regenerates it and refuses a committed file that differs. `Faculty`, the faculty name alone `{ Role Domain }`, and `Diagnostic` are imported from `signal-communication-nexus`, and `Unobserved` from `nexus`.
 
 ## Inputs
 
@@ -21,14 +21,15 @@ Show
 
 ## Outputs
 
-`Configured.Set` answers a `Configure` with the value recorded, `Shown.Configuration` answers `Show` with every setting as an `Option`, and `ConfigureRefused.ConfigurationRefusal` is `InvalidTextBudget.TextBudget`, `TranslatorSetting` or `Unrecorded.Diagnostic`.
+`Configured.Set` answers a `Configure` with the value recorded, `Shown.Configuration` answers `Show` with every setting as an `Option`, and `ConfigureRefused.ConfigurationRefusal` is `InvalidTextBudget.TextBudget`, `TranslatorSetting` or `Unrecorded.Diagnostic`. `Unobserved.Unobserved`, imported from `nexus` as `:nexus:[ Unobserved ]`, answers a call whose outcome the Nexus did not observe (`Unsubmitted`, `Rejected.Rejection` or `Unanswered`); it is the contract's own output beside the refusal, and `Unanswered` does not say whether the setting was recorded.
 
 ```datom
 Configured.Pause.10
+Unobserved.Unanswered
 ```
 
-The codec prints a bare symbol where a string has none of the characters that need guillemets (`Password.«matrix.org/machine»` reads and prints as `Password.matrix.org/machine`), and breaks a line that grows long; both forms read to the same value.
+The codec prints a bare symbol where a string has none of the characters that need guillemets (`Password.«matrix.org/machine»` reads and prints as `Password.matrix.org/machine`), and prints a headed structure with a next layer with its elements beneath the head, two spaces in from where the head starts (`Configure.Choosing.Listed.[\n  { Code Communication }\n  { Direction System } ]`); the compact and the canonical forms read to the same value.
 
 ## Features
 
-`datom` adds the Datom Codec derives to every type, and carries `signal/datom` and `signal-communication-nexus/datom`. `tests/datom_contract.rs` runs under it.
+`datom` adds the Datom Codec derives to every type, and carries `nexus/datom`, `signal/datom` and `signal-communication-nexus/datom`. `tests/datom_contract.rs` runs under it.

@@ -1,7 +1,9 @@
 //! The Communication Nexus's meta vocabulary: its configuration, set one
 //! value at a time, and the readout of what is recorded. The text budget is
 //! the translator's own setting, which the translator answers itself; every
-//! other setting is the Nexus's.
+//! other setting is the Nexus's. An unobserved emission is answered
+//! separately, not as a refusal: `Unsubmitted` and `Rejected` mean nothing was
+//! done, and only `Unanswered` leaves unknown whether the setting was recorded.
 
 // The generated `Output` carries the whole `Configuration` in one variant,
 // which is the contract's shape; the lint is allowed for it.
