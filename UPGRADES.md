@@ -1,5 +1,16 @@
 # Upgrades
 
+## 0.6.0 — the Matrix client and the output limit (rs0z, with d827)
+
+Two settings are appended, each at the end of `Set` and of `Configuration`, so every earlier one keeps its place:
+
+- `MatrixClient.Program`: the program each Matrix call is made through, communication-matrix on mautrix-go. Its verb is its one argument, its request a JSON object on its standard input, its answer a JSON object on its standard output.
+- `OutputLimit.Integer`: the bytes of output one program call may write, both pipes together. It bounds every program the translator runs, beside `CallTimeout`.
+
+**The contract digest moved,** and the wire form of `Set` and `Configuration` changed, so the Nexus and its clients move together, and the Nexus upgrades the configuration it keeps.
+
+**Pins.** nexus 0.15.0 (2cfaf66) and signal-communication-nexus 0.6.1 (ffea255), the d827 release. It lands after d827, repinned to the revisions it lands at.
+
 ## 0.5.1 — on signal-communication-nexus 0.6.0
 
 The imported `Faculty` and `Diagnostic` now come from signal-communication-nexus 0.6.0 (`3cdfac5`, ip6l's CommunicateFile), so that the Nexus's graph holds one signal-communication-nexus. Neither imported type changed, and `ethos/signal.ethos` and the generated code are unchanged, so the contract digest and the wire form stay as in 0.5.0.

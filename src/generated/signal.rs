@@ -139,6 +139,20 @@ pub struct Renderer {
     pub argument_vector: alloc::vec::Vec<Argument>,
 }
 #[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct MatrixClient(pub Program);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct OutputLimit(pub i64);
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "datom",
@@ -157,6 +171,8 @@ pub enum Set {
     Choosing(Choosing),
     Unthreaded(Unthreaded),
     Renderer(Renderer),
+    MatrixClient(MatrixClient),
+    OutputLimit(OutputLimit),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -177,6 +193,8 @@ pub struct Configuration {
     pub choosing_option: core::option::Option<Choosing>,
     pub unthreaded_option: core::option::Option<Unthreaded>,
     pub renderer_option: core::option::Option<Renderer>,
+    pub matrix_client_option: core::option::Option<MatrixClient>,
+    pub output_limit_option: core::option::Option<OutputLimit>,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]

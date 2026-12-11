@@ -26,6 +26,8 @@ Signal
   Program.String              ; a program the Nexus runs
   Argument.String
   Renderer.{ Program ⟦ Argument ⟧ }  ; draws a chart: Mermaid on its input, a PNG on its output
+  MatrixClient.Program        ; makes each Matrix call: its verb the one argument, a JSON request on its input, a JSON answer on its output
+  OutputLimit.Integer         ; bytes of output one program call may write, both pipes together
   Set.[ TextBudget
         Credential
         SecretReader
@@ -37,7 +39,9 @@ Signal
         Pause
         Choosing
         Unthreaded
-        Renderer ]
+        Renderer
+        MatrixClient
+        OutputLimit ]
   Configuration.{ Option<TextBudget>
                   Option<Credential>
                   Option<SecretReader>
@@ -49,7 +53,9 @@ Signal
                   Option<Pause>
                   Option<Choosing>
                   Option<Unthreaded>
-                  Option<Renderer> }
+                  Option<Renderer>
+                  Option<MatrixClient>
+                  Option<OutputLimit> }
   ConfigurationRefusal.[ InvalidTextBudget.TextBudget
                          TranslatorSetting
                          Unrecorded.Diagnostic ] ]

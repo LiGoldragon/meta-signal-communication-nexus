@@ -490,7 +490,7 @@ rec {
       };
       "meta-signal-communication-nexus" = rec {
         crateName = "meta-signal-communication-nexus";
-        version = "0.5.1";
+        version = "0.6.0";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "meta_signal_communication_nexus";
@@ -580,13 +580,13 @@ rec {
       };
       "nexus" = rec {
         crateName = "nexus";
-        version = "0.14.0";
+        version = "0.15.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/nexus";
-          rev = "b2f872e57ee40cce5c94c30b157fb161fff2140c";
-          sha256 = "16krva3r06k9zylclcc6my343y6i6252flidyg7441pi564hzf70";
+          rev = "2cfaf660a2ccbdae42f45579f29d97b51b3ff0a4";
+          sha256 = "0vfynnac95qrpj2amlmsqx9l630r7025fvdnxf1ighvafrk9cn35";
         };
         dependencies = [
           {
@@ -1049,13 +1049,13 @@ rec {
       };
       "signal-communication-nexus" = rec {
         crateName = "signal-communication-nexus";
-        version = "0.6.0";
+        version = "0.6.1";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-communication-nexus";
-          rev = "3cdfac50eba8663a80aa0069e9fecb4fce0af12f";
-          sha256 = "0ynvv2060gcwrgl081ghbrpgrynk7xnl26pp38jpr73ynfnrpcs9";
+          rev = "ffea255a9325aa17639c1757eee9679ada9e9a77";
+          sha256 = "09aiikamiwnmrrn5s03krdjxfz19bdvic3mihdn6sbl1gfjcn4dw";
         };
         libName = "signal_communication_nexus";
         dependencies = [

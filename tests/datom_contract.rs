@@ -3,8 +3,8 @@
 
 use datom_codec::{Actualizing, Budget, Composing, Datomizable, Potential};
 use meta_signal_communication_nexus::{
-    Argument, Choosing, ConfigurationRefusal, Credential, Entry, Input, Listening, Output, Pause,
-    Program, Renderer, Set, Unthreaded,
+    Argument, Choosing, ConfigurationRefusal, Credential, Entry, Input, Listening, MatrixClient,
+    Output, OutputLimit, Pause, Program, Renderer, Set, Unthreaded,
 };
 use nexus::{Rejection, Unobserved};
 use protos::{Protosizable, ReaderBudget, Textualizable};
@@ -135,6 +135,24 @@ fn renderer_round_trips_through_text() {
             program: Program("/run/current-system/sw/bin/communication-render".into()),
             argument_vector: vec![Argument("{ default white 2 1600 4000 }".into())],
         })),
+    );
+}
+
+#[test]
+fn matrix_client_round_trips_through_text() {
+    assert_round_trip(
+        "Configure.MatrixClient./run/current-system/sw/bin/communication-matrix",
+        &Input::Configure(Set::MatrixClient(MatrixClient(Program(
+            "/run/current-system/sw/bin/communication-matrix".into(),
+        )))),
+    );
+}
+
+#[test]
+fn configured_output_limit_round_trips_through_text() {
+    assert_round_trip(
+        "Configured.OutputLimit.16777216",
+        &Output::Configured(Set::OutputLimit(OutputLimit(16_777_216))),
     );
 }
 
