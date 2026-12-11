@@ -1,5 +1,9 @@
 # Upgrades
 
+## 0.6.2 — on the restart pair (vtdy)
+
+A repin alone: nexus moves to aaf1949, whose nexus-serving 0.10.1 reopens a socket a stopped pair left behind, and translator-contract to translator 86999b7, whose serving (0.9.6) and client (0.7.2) take that nexus. It pins signal-communication-nexus 0.6.3 (6630a68). The types, the digest and the wire form are unchanged.
+
 ## 0.6.1 — carried through the shared adapter (rs0z, with d827)
 
 Under the new feature `translating`, `Input` is `translator_contract::Enveloping`, the call itself with its caller dropped, and `Output` is `translator_contract::Answered`, the answer as it came. The shared serving (translator-serving 0.9.3, translator-contract 0.2.0, c0bc2a8) asks them of every contract a translator names, and the orphan rule puts them here. Nothing else changes: not the types, the digest or the wire form. It pins signal-communication-nexus 0.6.2 (c871571).

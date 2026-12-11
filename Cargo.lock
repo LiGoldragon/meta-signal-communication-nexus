@@ -164,7 +164,7 @@ checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 
 [[package]]
 name = "meta-signal-communication-nexus"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "datom-codec",
  "nexus",
@@ -199,7 +199,7 @@ dependencies = [
 [[package]]
 name = "nexus"
 version = "0.15.0"
-source = "git+https://github.com/LiGoldragon/nexus?rev=2cfaf660a2ccbdae42f45579f29d97b51b3ff0a4#2cfaf660a2ccbdae42f45579f29d97b51b3ff0a4"
+source = "git+https://github.com/LiGoldragon/nexus?rev=aaf194984f5132a55a599288bc042687cd6b708d#aaf194984f5132a55a599288bc042687cd6b708d"
 dependencies = [
  "datom-codec",
  "ethos-zero",
@@ -355,8 +355,8 @@ dependencies = [
 
 [[package]]
 name = "signal-communication-nexus"
-version = "0.6.2"
-source = "git+https://github.com/LiGoldragon/signal-communication-nexus?rev=c8715719f110b7cfcf7eb1e8793eab34da2dbe42#c8715719f110b7cfcf7eb1e8793eab34da2dbe42"
+version = "0.6.3"
+source = "git+https://github.com/LiGoldragon/signal-communication-nexus?rev=6630a683651aa9a893a2e7f3ae239d13cb782f26#6630a683651aa9a893a2e7f3ae239d13cb782f26"
 dependencies = [
  "datom-codec",
  "nexus",
@@ -447,7 +447,7 @@ dependencies = [
 [[package]]
 name = "translator-contract"
 version = "0.2.0"
-source = "git+https://github.com/LiGoldragon/translator?rev=c0bc2a8beb6fe00228f9ad7e40a63a95b875c0a6#c0bc2a8beb6fe00228f9ad7e40a63a95b875c0a6"
+source = "git+https://github.com/LiGoldragon/translator?rev=86999b77d274d47d26775b1cc7ebfcffa5a3ac73#86999b77d274d47d26775b1cc7ebfcffa5a3ac73"
 dependencies = [
  "rkyv",
 ]
