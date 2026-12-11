@@ -8,7 +8,9 @@ Signal
 [ NodeLimit.Integer
   DepthLimit.Integer
   TextBudget.{ NodeLimit DepthLimit }
-  Credential.String           ; the entry the account's secret is kept in
+  Entry.String                ; an entry the secret reader reads
+  Credential.[ Password.Entry      ; its first line the account's password
+               AccessToken.Entry ] ; its first line an access token of the account
   SecretReader.String         ; the program that reads the entry
   Living.String               ; his Matrix user id, whom every post reaches
   Device.String               ; the device the Nexus signs in as

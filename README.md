@@ -6,10 +6,11 @@ Every type is generated from `ethos/signal.ethos` by Ethos Zero 32.2.2 into `src
 
 ## Inputs
 
-`Configure.Set` sets one value; `Show` asks for the whole configuration. `Set` is one of `TextBudget`, `Credential` (the entry the account's secret is kept in), `SecretReader`, `Living` (his Matrix user id), `Device`, `FlowProgram`, `Listening` (seconds one listen waits), `CallTimeout`, `Pause` (seconds before a failed listen is tried again), `Choosing.[ Everyone Listed.⟦ Faculty ⟧ ]` and `Unthreaded.Option<Faculty>` (where his words in no thread go).
+`Configure.Set` sets one value; `Show` asks for the whole configuration. `Set` is one of `TextBudget`, `Credential.[ Password.Entry AccessToken.Entry ]` (the entry the account's secret is kept in, and which secret its first line is: the account's password or an access token of it), `SecretReader`, `Living` (his Matrix user id), `Device`, `FlowProgram`, `Listening` (seconds one listen waits), `CallTimeout`, `Pause` (seconds before a failed listen is tried again), `Choosing.[ Everyone Listed.⟦ Faculty ⟧ ]` and `Unthreaded.Option<Faculty>` (where his words in no thread go).
 
 ```datom
-Configure.Credential.«matrix.org/machine»
+Configure.Credential.Password.«matrix.org/machine»
+Configure.Credential.AccessToken.«matrix.org/machine»
 Configure.Choosing.Listed.[ { Code Communication } { Direction System } ]
 Configure.Unthreaded.Some.{ Direction System }
 Configure.Unthreaded.None
@@ -25,7 +26,7 @@ Show
 Configured.Pause.10
 ```
 
-The codec prints a bare symbol where a string has none of the characters that need guillemets (`«matrix.org/machine»` reads and prints as `matrix.org/machine`), and breaks a line that grows long; both forms read to the same value.
+The codec prints a bare symbol where a string has none of the characters that need guillemets (`Password.«matrix.org/machine»` reads and prints as `Password.matrix.org/machine`), and breaks a line that grows long; both forms read to the same value.
 
 ## Features
 

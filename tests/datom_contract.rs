@@ -3,7 +3,7 @@
 
 use datom_codec::{Actualizing, Budget, Composing, Datomizable, Potential};
 use meta_signal_communication_nexus::{
-    Choosing, Credential, Input, Listening, Output, Pause, Set, Unthreaded,
+    Choosing, Credential, Entry, Input, Listening, Output, Pause, Set, Unthreaded,
 };
 use protos::{Protosizable, ReaderBudget, Textualizable};
 use signal_communication_nexus::{Domain, Faculty, Role};
@@ -51,11 +51,24 @@ fn faculty(role: &str, domain: &str) -> Faculty {
 }
 
 #[test]
-fn credential_round_trips_through_text() {
+fn password_credential_round_trips_through_text() {
     assert_canonical(
-        "Configure.Credential.«matrix.org/machine»",
-        "Configure.Credential.matrix.org/machine",
-        &Input::Configure(Set::Credential(Credential("matrix.org/machine".into()))),
+        "Configure.Credential.Password.«matrix.org/machine»",
+        "Configure.Credential.Password.matrix.org/machine",
+        &Input::Configure(Set::Credential(Credential::Password(Entry(
+            "matrix.org/machine".into(),
+        )))),
+    );
+}
+
+#[test]
+fn access_token_credential_round_trips_through_text() {
+    assert_canonical(
+        "Configure.Credential.AccessToken.«matrix.org/machine»",
+        "Configure.Credential.AccessToken.matrix.org/machine",
+        &Input::Configure(Set::Credential(Credential::AccessToken(Entry(
+            "matrix.org/machine".into(),
+        )))),
     );
 }
 
