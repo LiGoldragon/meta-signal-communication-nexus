@@ -37,7 +37,18 @@ pub struct TextBudget {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Entry(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Entry {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -54,28 +65,72 @@ pub enum Credential {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct SecretReader(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for SecretReader {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Living(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Living {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Device(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Device {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct FlowProgram(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for FlowProgram {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
@@ -120,14 +175,36 @@ pub struct Unthreaded(pub core::option::Option<signal_communication_nexus::Facul
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Program(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Program {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Argument(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Argument {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -144,7 +221,18 @@ pub struct Renderer {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct MatrixClient(pub Program);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for MatrixClient {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
@@ -253,4 +341,13 @@ impl Answerable for Input {
             Input::Show => nexus.show().map_or_else(|refusal| refusal, Output::Shown),
         }
     }
+}
+#[rustfmt::skip]
+pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+    ::signal::ContractDigest(514368252158954968i64),
+    &[::signal_communication_nexus::DIGEST, ::nexus::DIGEST],
+);
+#[rustfmt::skip]
+impl ::signal::Contracted for Input {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = DIGEST;
 }

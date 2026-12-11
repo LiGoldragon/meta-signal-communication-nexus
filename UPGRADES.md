@@ -1,5 +1,13 @@
 # Upgrades
 
+## 0.6.3 — the composed greeting (fyy5)
+
+Ethos Zero 41.0.1 (`f7c5925`) now generates `Input`’s `signal::Contracted` implementation. It greets with the exported `DIGEST`: the canonical contract composed with `signal_communication_nexus::DIGEST` and then `nexus::DIGEST`, rather than a hash of the authored file alone. Generation reports no omitted digest edges. The hand-written implementation and its source string `ETHOS` are removed.
+
+The greeting digest moves from `-7090783598654747280` to `-2302633821695613921`. The greeting and receipt keep their wire shape; an old peer and a new one refuse each other’s digest. The request and response types are unchanged. Move the Communication Nexus, its translator, and all ordinary and meta clients together. No Matrix upgrade is needed.
+
+**Pins.** signal-communication-nexus 0.6.4 (`06106ba`), Signal 16.0.0 (`f8483cd`), nexus 0.17.0 (`7708f8f`), shared translator 0.13.0 (`ec49803`), translator-contract 0.4.0 (`2d7f0e5`), datom-codec 0.41.0 (`f95ddde`) and protos 0.37.0 (`e1d7e966`).
+
 ## 0.6.2 — on the restart pair (vtdy)
 
 A repin alone: nexus moves to aaf1949, whose nexus-serving 0.10.1 reopens a socket a stopped pair left behind, and translator-contract to translator 86999b7, whose serving (0.9.6) and client (0.7.2) take that nexus. It pins signal-communication-nexus 0.6.3 (6630a68). The types, the digest and the wire form are unchanged.

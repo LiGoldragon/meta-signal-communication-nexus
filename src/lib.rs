@@ -15,14 +15,6 @@ mod generated {
 
 pub use generated::signal::*;
 
-/// The contract's authored Ethos, whose digest both ends of a connection
-/// greet with.
-pub const ETHOS: &str = include_str!("../ethos/signal.ethos");
-
-impl signal::Contracted for Input {
-    const CONTRACT_SOURCE: &'static str = ETHOS;
-}
-
 /// The translator carries each call to the Nexus as it was read: the
 /// Nexus's socket keeps nobody out, so the caller goes no further.
 #[cfg(feature = "translating")]
