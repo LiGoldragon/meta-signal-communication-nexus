@@ -6,7 +6,7 @@ Every type is generated from `ethos/signal.ethos` by Ethos Zero 32.2.2 into `src
 
 ## Inputs
 
-`Configure.Set` sets one value; `Show` asks for the whole configuration. `Set` is one of `TextBudget`, `Credential.[ Password.Entry AccessToken.Entry ]` (the entry the account's secret is kept in, and which secret its first line is: the account's password or an access token of it), `SecretReader`, `Living` (his Matrix user id), `Device`, `FlowProgram`, `Listening` (seconds one listen waits), `CallTimeout`, `Pause` (seconds before a failed listen is tried again), `Choosing.[ Everyone Listed.⟦ Faculty ⟧ ]`, `Unthreaded.Option<Faculty>` (where his words in no thread go) and `Renderer.{ Program ⟦ Argument ⟧ }` (the program that draws a chart, run with its arguments, the Mermaid chart on its input and a PNG on its output).
+`Configure.Set` sets one value; `Show` asks for the whole configuration. `Set` is one of `TextBudget`, `Credential.[ Password.Entry AccessToken.Entry ]` (the entry the account's secret is kept in, and which secret its first line is: the account's password or an access token of it), `SecretReader`, `Living` (his Matrix user id: the one account whose words are heard, and the one account besides the machine a room the Nexus posts to may hold), `Device`, `FlowProgram`, `Listening` (seconds one listen waits), `CallTimeout`, `Pause` (seconds before a failed listen is tried again), `Choosing.[ Everyone Listed.⟦ Faculty ⟧ ]`, `Unthreaded.Option<Faculty>` (where his words in no thread go) and `Renderer.{ Program ⟦ Argument ⟧ }` (the program that draws a chart, run with its arguments, the Mermaid chart on its input and a PNG on its output).
 
 ```datom
 Configure.Credential.Password.«matrix.org/machine»

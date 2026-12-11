@@ -12,7 +12,7 @@ Signal
   Credential.[ Password.Entry      ; its first line the account's password
                AccessToken.Entry ] ; its first line an access token of the account
   SecretReader.String         ; the program that reads the entry
-  Living.String               ; his Matrix user id, whom every post reaches
+  Living.String               ; his Matrix user id: the one account whose words are heard, and the one besides the machine a room posted to may hold
   Device.String               ; the device the Nexus signs in as
   FlowProgram.String          ; the program his words are delivered through
   Listening.Integer           ; seconds one listen waits on the homeserver
