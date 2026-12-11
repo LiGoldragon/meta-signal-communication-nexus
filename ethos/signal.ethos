@@ -21,6 +21,9 @@ Signal
   Choosing.[ Everyone
              Listed.⟦ Faculty ⟧ ]
   Unthreaded.Option<Faculty>   ; where his words in no thread go
+  Program.String              ; a program the Nexus runs
+  Argument.String
+  Renderer.{ Program ⟦ Argument ⟧ }  ; draws a chart: Mermaid on its input, a PNG on its output
   Set.[ TextBudget
         Credential
         SecretReader
@@ -31,7 +34,8 @@ Signal
         CallTimeout
         Pause
         Choosing
-        Unthreaded ]
+        Unthreaded
+        Renderer ]
   Configuration.{ Option<TextBudget>
                   Option<Credential>
                   Option<SecretReader>
@@ -42,7 +46,8 @@ Signal
                   Option<CallTimeout>
                   Option<Pause>
                   Option<Choosing>
-                  Option<Unthreaded> }
+                  Option<Unthreaded>
+                  Option<Renderer> }
   ConfigurationRefusal.[ InvalidTextBudget.TextBudget
                          TranslatorSetting
                          Unrecorded.Diagnostic ] ]

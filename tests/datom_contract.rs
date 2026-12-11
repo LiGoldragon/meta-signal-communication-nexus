@@ -3,7 +3,8 @@
 
 use datom_codec::{Actualizing, Budget, Composing, Datomizable, Potential};
 use meta_signal_communication_nexus::{
-    Choosing, Credential, Entry, Input, Listening, Output, Pause, Set, Unthreaded,
+    Argument, Choosing, Credential, Entry, Input, Listening, Output, Pause, Program, Renderer, Set,
+    Unthreaded,
 };
 use protos::{Protosizable, ReaderBudget, Textualizable};
 use signal_communication_nexus::{Domain, Faculty, Role};
@@ -121,5 +122,17 @@ fn configured_pause_round_trips_through_text() {
     assert_round_trip(
         "Configured.Pause.10",
         &Output::Configured(Set::Pause(Pause(10))),
+    );
+}
+
+#[test]
+fn renderer_round_trips_through_text() {
+    assert_canonical(
+        "Configure.Renderer.{ /run/current-system/sw/bin/communication-render [ «{ default white 2 1600 4000 }» ] }",
+        "Configure.Renderer.{ /run/current-system/sw/bin/communication-render\n                     [ «{ default white 2 1600 4000 }» ] }",
+        &Input::Configure(Set::Renderer(Renderer {
+            program: Program("/run/current-system/sw/bin/communication-render".into()),
+            argument_vector: vec![Argument("{ default white 2 1600 4000 }".into())],
+        })),
     );
 }
