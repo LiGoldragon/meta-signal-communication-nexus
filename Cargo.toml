@@ -1,6 +1,6 @@
 [package]
 name = "meta-signal-communication-nexus"
-version = "0.6.3"
+version = "0.6.4"
 edition = "2024"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
@@ -14,7 +14,7 @@ datom = ["dep:datom-codec", "dep:protos", "nexus/datom", "signal/datom", "signal
 translating = ["dep:translator-contract", "dep:shared-translator"]
 
 [dependencies]
-signal-communication-nexus = { git = "https://github.com/LiGoldragon/signal-communication-nexus", rev = "06106bafd048e6a5960c75583858931c843012a8", default-features = false }
+signal-communication-nexus = { git = "https://github.com/LiGoldragon/signal-communication-nexus", rev = "9e9f078057c748997e62bba444eb5ea563c771fe", default-features = false }
 signal = { git = "https://github.com/LiGoldragon/signal", rev = "f8483cd7f8ad45ccf4067768bc8999a6b3ecfa6f", default-features = false }
 nexus = { git = "https://github.com/LiGoldragon/nexus", rev = "7708f8fd1e6dbea514946018f1b471e186bc4ab0", default-features = false }
 rkyv = { version = "0.8", default-features = false, features = ["std", "bytecheck", "little_endian", "pointer_width_32", "unaligned"] }

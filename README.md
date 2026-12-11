@@ -2,7 +2,7 @@
 
 The Communication Nexus's meta wire contract: its configuration, set one value at a time, and the readout of what is recorded. The text budget is the translator's own setting, which the translator answers itself; every other setting is the Nexus's.
 
-Every type is generated from `ethos/signal.ethos` by Ethos Zero 41.0.1 into `src/generated/signal.rs`; the `generated` check regenerates it and refuses a committed file that differs. `Faculty`, the faculty name alone `{ Role Domain }`, and `Diagnostic` are imported from `signal-communication-nexus`, and `Unobserved` from `nexus`.
+Every type is generated from `ethos/signal.ethos` by Ethos Zero 41.0.0 (`ab7a180`) into `src/generated/signal.rs`; the `generated` check regenerates it and refuses a committed file that differs. `Faculty`, the faculty name alone `{ Role Domain }`, and `Diagnostic` are imported from `signal-communication-nexus`, and `Unobserved` from `nexus`.
 
 The generated `Input` greets with the crate’s `DIGEST`, which composes the canonical contract with `signal_communication_nexus::DIGEST` and then `nexus::DIGEST`.
 
