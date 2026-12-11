@@ -1,5 +1,16 @@
 # Upgrades
 
+## 0.4.2 — the public contract can continue an existing Matrix thread
+
+On Signal Communication 0.4.1 (`1a850eb`), which appends
+`CommunicateInThread.ThreadCommunication`, `CommunicatedInThread.EventId`,
+the Matrix-thread identity types, and `Refusal.ThreadRoomChanged`. The Meta
+Signal configuration wire is unchanged; this release moves its public Signal
+pin so the Nexus and its clients share that contract.
+
+**Pins.** signal-communication-nexus 0.4.1 (`1a850eb`); Ethos Zero, signal,
+datom-codec and protos unchanged from 0.4.1.
+
 ## 0.4.1 — the living is the one account
 
 On Signal Communication 0.4.0 (`4c18109`), whose refusals name who besides the machine and the living could read the room (szc8). `Living` is said whole: his Matrix user id is the one account whose words are heard, and the one account besides the machine a room the Nexus posts to may hold. The wire form is unchanged; the Ethos digest both ends greet with is new, so the Nexus and its clients move together.
