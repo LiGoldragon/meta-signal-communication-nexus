@@ -136,7 +136,7 @@ dependencies = [
 
 [[package]]
 name = "meta-signal-communication-nexus"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "datom-codec",
  "nexus",
@@ -312,8 +312,8 @@ dependencies = [
 
 [[package]]
 name = "signal-communication-nexus"
-version = "0.5.0"
-source = "git+https://github.com/LiGoldragon/signal-communication-nexus?rev=dbcbb561249f77d762d301100b9702340933cb98#dbcbb561249f77d762d301100b9702340933cb98"
+version = "0.6.0"
+source = "git+https://github.com/LiGoldragon/signal-communication-nexus?rev=3cdfac50eba8663a80aa0069e9fecb4fce0af12f#3cdfac50eba8663a80aa0069e9fecb4fce0af12f"
 dependencies = [
  "datom-codec",
  "nexus",

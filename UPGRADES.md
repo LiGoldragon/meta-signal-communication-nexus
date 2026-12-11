@@ -1,5 +1,13 @@
 # Upgrades
 
+## 0.5.1 — on signal-communication-nexus 0.6.0
+
+The imported `Faculty` and `Diagnostic` now come from signal-communication-nexus 0.6.0 (`3cdfac5`, ip6l's CommunicateFile), so that the Nexus's graph holds one signal-communication-nexus. Neither imported type changed, and `ethos/signal.ethos` and the generated code are unchanged, so the contract digest and the wire form stay as in 0.5.0.
+
+To upgrade: take signal-communication-nexus 0.6.0 with this release.
+
+**Pins.** Those of 0.5.0, with signal-communication-nexus 0.6.0 (`3cdfac5`).
+
 ## 0.5.0 — the Signal 13 set, and an unobserved call is its own output
 
 The contract moves onto the set the train takes: signal-communication-nexus 0.5.0 (`dbcbb56`), signal 13.0.0 (`5864ab8`), nexus 0.14.0 (`b2f872e`), datom-codec 0.40.0 (`740e59c`) and protos 0.37.0 (`e1d7e96`), with Ethos Zero 36.0.0 (`e6081fc`) generating `src/generated/signal.rs` and build-base `a019d3d`. The graph holds one of each. The derive is `datom_codec::Compositional`.
