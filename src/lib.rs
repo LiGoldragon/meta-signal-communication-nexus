@@ -22,3 +22,27 @@ pub const ETHOS: &str = include_str!("../ethos/signal.ethos");
 impl signal::Contracted for Input {
     const CONTRACT_SOURCE: &'static str = ETHOS;
 }
+
+/// The translator carries each call to the Nexus as it was read: the
+/// Nexus's socket keeps nobody out, so the caller goes no further.
+#[cfg(feature = "translating")]
+impl translator_contract::Enveloping for Input {
+    type Caller = shared_translator::Caller;
+    type Input = Input;
+    type Response = Output;
+
+    fn enveloped(_caller: shared_translator::Caller, input: Input) -> Self {
+        input
+    }
+}
+
+/// Each answer is written back as it came: every answer the Nexus gives is
+/// one of the contract's outputs.
+#[cfg(feature = "translating")]
+impl translator_contract::Answered for Output {
+    type Output = Output;
+
+    fn answered(response: Output) -> Result<Output, translator_contract::NexusFailure> {
+        Ok(response)
+    }
+}

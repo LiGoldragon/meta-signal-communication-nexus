@@ -1,6 +1,6 @@
 [package]
 name = "meta-signal-communication-nexus"
-version = "0.6.0"
+version = "0.6.1"
 edition = "2024"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
@@ -10,14 +10,18 @@ publish = false
 [features]
 default = []
 datom = ["dep:datom-codec", "dep:protos", "nexus/datom", "signal/datom", "signal-communication-nexus/datom"]
+# The translator carries the contract's calls through the shared adapter.
+translating = ["dep:translator-contract", "dep:shared-translator"]
 
 [dependencies]
-signal-communication-nexus = { git = "https://github.com/LiGoldragon/signal-communication-nexus", rev = "ffea255a9325aa17639c1757eee9679ada9e9a77", default-features = false }
+signal-communication-nexus = { git = "https://github.com/LiGoldragon/signal-communication-nexus", rev = "c8715719f110b7cfcf7eb1e8793eab34da2dbe42", default-features = false }
 signal = { git = "https://github.com/LiGoldragon/signal", rev = "5864ab82392be20e01708a01c92c2e3638c49461", default-features = false }
 nexus = { git = "https://github.com/LiGoldragon/nexus", rev = "2cfaf660a2ccbdae42f45579f29d97b51b3ff0a4", default-features = false }
 rkyv = { version = "0.8", default-features = false, features = ["std", "bytecheck", "little_endian", "pointer_width_32", "unaligned"] }
 datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "740e59ca7f30ab6faa675537d896fb9a38f46d1c", optional = true }
 protos = { git = "https://github.com/LiGoldragon/protos", rev = "e1d7e966f5c2fbaa62c6fa543f1717f461eaa2a3", optional = true }
+translator-contract = { git = "https://github.com/LiGoldragon/translator", rev = "c0bc2a8beb6fe00228f9ad7e40a63a95b875c0a6", default-features = false, optional = true }
+shared-translator = { package = "translator", git = "https://github.com/LiGoldragon/translator", rev = "834a40c484ebb35977ccfcac282afa8b8013a536", default-features = false, optional = true }
 
 [lints.rust]
 unsafe_code = "forbid"

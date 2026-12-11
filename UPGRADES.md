@@ -1,5 +1,9 @@
 # Upgrades
 
+## 0.6.1 — carried through the shared adapter (rs0z, with d827)
+
+Under the new feature `translating`, `Input` is `translator_contract::Enveloping`, the call itself with its caller dropped, and `Output` is `translator_contract::Answered`, the answer as it came. The shared serving (translator-serving 0.9.3, translator-contract 0.2.0, c0bc2a8) asks them of every contract a translator names, and the orphan rule puts them here. Nothing else changes: not the types, the digest or the wire form. It pins signal-communication-nexus 0.6.2 (c871571).
+
 ## 0.6.0 — the Matrix client and the output limit (rs0z, with d827)
 
 Two settings are appended, each at the end of `Set` and of `Configuration`, so every earlier one keeps its place:
