@@ -59,12 +59,12 @@ pub struct Pause(pub i64);
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum Choosing {
     Everyone,
-    Listed(alloc::vec::Vec<signal_communication_nexus::Target>),
+    Listed(alloc::vec::Vec<signal_communication_nexus::Faculty>),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct Unthreaded(pub core::option::Option<signal_communication_nexus::Target>);
+pub struct Unthreaded(pub core::option::Option<signal_communication_nexus::Faculty>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]

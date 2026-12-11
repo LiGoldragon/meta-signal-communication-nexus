@@ -2,16 +2,16 @@
 
 The Communication Nexus's meta wire contract: its configuration, set one value at a time, and the readout of what is recorded. The text budget is the translator's own setting, which the translator answers itself; every other setting is the Nexus's.
 
-Every type is generated from `ethos/signal.ethos` by Ethos Zero 32.2.2 into `src/generated/signal.rs`; the `generated` check regenerates it and refuses a committed file that differs. `Target` and `Diagnostic` are imported from `signal-communication-nexus`.
+Every type is generated from `ethos/signal.ethos` by Ethos Zero 32.2.2 into `src/generated/signal.rs`; the `generated` check regenerates it and refuses a committed file that differs. `Faculty`, the faculty name alone `{ Role Domain }`, and `Diagnostic` are imported from `signal-communication-nexus`.
 
 ## Inputs
 
-`Configure.Set` sets one value; `Show` asks for the whole configuration. `Set` is one of `TextBudget`, `Credential` (the entry the account's secret is kept in), `SecretReader`, `Living` (his Matrix user id), `Device`, `FlowProgram`, `Listening` (seconds one listen waits), `CallTimeout`, `Pause` (seconds before a failed listen is tried again), `Choosing.[ Everyone Listed.⟦ Target ⟧ ]` and `Unthreaded.Option<Target>` (where his words in no thread go).
+`Configure.Set` sets one value; `Show` asks for the whole configuration. `Set` is one of `TextBudget`, `Credential` (the entry the account's secret is kept in), `SecretReader`, `Living` (his Matrix user id), `Device`, `FlowProgram`, `Listening` (seconds one listen waits), `CallTimeout`, `Pause` (seconds before a failed listen is tried again), `Choosing.[ Everyone Listed.⟦ Faculty ⟧ ]` and `Unthreaded.Option<Faculty>` (where his words in no thread go).
 
 ```datom
 Configure.Credential.«matrix.org/machine»
-Configure.Choosing.Listed.[ Faculty.{ Direction Code } Address.{ Mind communication Opus } ]
-Configure.Unthreaded.Some.Faculty.{ Direction System }
+Configure.Choosing.Listed.[ { Code Communication } { Direction System } ]
+Configure.Unthreaded.Some.{ Direction System }
 Configure.Unthreaded.None
 Configure.Listening.30
 Show

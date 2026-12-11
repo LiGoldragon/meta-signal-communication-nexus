@@ -1,5 +1,5 @@
 Signal
-[ signal_communication_nexus:[ Target Diagnostic ] ]
+[ signal_communication_nexus:[ Faculty Diagnostic ] ]
 [ Configure.Set
   Show ]
 [ Configured.Set
@@ -17,8 +17,8 @@ Signal
   CallTimeout.Integer         ; seconds a call may take beyond its own waiting
   Pause.Integer               ; seconds before a failed listen is tried again
   Choosing.[ Everyone
-             Listed.⟦ Target ⟧ ]
-  Unthreaded.Option<Target>   ; where his words in no thread go
+             Listed.⟦ Faculty ⟧ ]
+  Unthreaded.Option<Faculty>   ; where his words in no thread go
   Set.[ TextBudget
         Credential
         SecretReader

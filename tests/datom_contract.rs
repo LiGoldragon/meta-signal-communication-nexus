@@ -6,9 +6,7 @@ use meta_signal_communication_nexus::{
     Choosing, Credential, Input, Listening, Output, Pause, Set, Unthreaded,
 };
 use protos::{Protosizable, ReaderBudget, Textualizable};
-use signal_communication_nexus::{
-    Address_Data, Aspect, Domain, Faculty_Data, Model, Role, Target, Topic,
-};
+use signal_communication_nexus::{Domain, Faculty, Role};
 
 fn text<T: Datomizable>(value: &T) -> String {
     value.datomize(Vec::new()).protosize().textualize()
@@ -45,19 +43,11 @@ fn assert_round_trip<T: Composing + Datomizable + PartialEq + std::fmt::Debug>(
     assert_canonical(source, source, expected);
 }
 
-fn faculty() -> Target {
-    Target::Faculty(Faculty_Data {
-        role: Role("Direction".into()),
-        domain: Domain("Code".into()),
-    })
-}
-
-fn address() -> Target {
-    Target::Address(Address_Data {
-        aspect: Aspect("Mind".into()),
-        topic: Topic("communication".into()),
-        model: Model("Opus".into()),
-    })
+fn faculty(role: &str, domain: &str) -> Faculty {
+    Faculty {
+        role: Role(role.into()),
+        domain: Domain(domain.into()),
+    }
 }
 
 #[test]
@@ -72,21 +62,22 @@ fn credential_round_trips_through_text() {
 #[test]
 fn listed_choosing_round_trips_through_text() {
     assert_canonical(
-        "Configure.Choosing.Listed.[ Faculty.{ Direction Code } Address.{ Mind communication Opus } ]",
-        "Configure.Choosing.Listed.[ Faculty.{ Direction Code }\n                            Address.{ Mind communication Opus } ]",
-        &Input::Configure(Set::Choosing(Choosing::Listed(vec![faculty(), address()]))),
+        "Configure.Choosing.Listed.[ { Code Communication } { Direction System } ]",
+        "Configure.Choosing.Listed.[ { Code Communication }\n                            { Direction System } ]",
+        &Input::Configure(Set::Choosing(Choosing::Listed(vec![
+            faculty("Code", "Communication"),
+            faculty("Direction", "System"),
+        ]))),
     );
 }
 
 #[test]
 fn some_unthreaded_round_trips_through_text() {
     assert_round_trip(
-        "Configure.Unthreaded.Some.Faculty.{ Direction System }",
-        &Input::Configure(Set::Unthreaded(Unthreaded(Some(Target::Faculty(
-            Faculty_Data {
-                role: Role("Direction".into()),
-                domain: Domain("System".into()),
-            },
+        "Configure.Unthreaded.Some.{ Direction System }",
+        &Input::Configure(Set::Unthreaded(Unthreaded(Some(faculty(
+            "Direction",
+            "System",
         ))))),
     );
 }
