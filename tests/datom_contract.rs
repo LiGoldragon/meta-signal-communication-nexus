@@ -189,3 +189,24 @@ fn a_translator_setting_refusal_remains_a_domain_refusal() {
         &Output::ConfigureRefused(ConfigurationRefusal::TranslatorSetting),
     );
 }
+
+#[test]
+fn intake_calls_round_trip_without_a_matrix_identifier() {
+    for (written, input) in [
+        ("HoldIntake", Input::HoldIntake),
+        ("ReadIntake", Input::ReadIntake),
+        ("QuarantinePriorIntake", Input::QuarantinePriorIntake),
+        ("ResumeIntake", Input::ResumeIntake),
+    ] {
+        assert_round_trip(written, &input);
+    }
+    let status: Output = read(
+        "IntakeRead.{ Held [ { 9 MatrixBatch } ] [ { 4 PublicRequest } ] CheckpointKept [ m123 ] }",
+    );
+    let Output::IntakeRead(status) = status else {
+        panic!("the read did not return intake custody");
+    };
+    assert_eq!(status.admitted_calls.0[0].intake_call_id.0, 9);
+    assert_eq!(status.unsettled_calls.0[0].intake_call_id.0, 4);
+    assert_eq!(status.quarantined_messages.0[0].0, "m123");
+}

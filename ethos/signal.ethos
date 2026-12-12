@@ -1,13 +1,30 @@
 Signal
-[ :signal_communication_nexus:[ Faculty Diagnostic ]
+[ :signal_communication_nexus:[ Faculty Diagnostic MessageReference ]
   :nexus:[ Unobserved ] ]
 [ Configure.Set
-  Show ]
+  Show
+  HoldIntake
+  ReadIntake
+  QuarantinePriorIntake
+  ResumeIntake ]
 [ Configured.Set
   Shown.Configuration
+  IntakeRead.IntakeStatus
+  IntakeRefused.Diagnostic
   ConfigureRefused.ConfigurationRefusal
   Unobserved.Unobserved ]
-[ NodeLimit.Integer
+[ IntakeMode.[ Open Held Quarantining ]
+  IntakeCallId.Integer
+  IntakeCallKind.[ PublicRequest MatrixBatch ]
+  IntakeCall.{ IntakeCallId IntakeCallKind }
+  AdmittedCalls.⟦ IntakeCall ⟧      ; work admitted before the hold and still running
+  UnsettledCalls.⟦ IntakeCall ⟧     ; work not running whose external outcome is not established
+  IntakeContinuity.[ AwaitingCheckpoint
+                     CheckpointKept
+                     TimelineLimited ]
+  QuarantinedMessages.⟦ MessageReference ⟧
+  IntakeStatus.{ IntakeMode AdmittedCalls UnsettledCalls IntakeContinuity QuarantinedMessages }
+  NodeLimit.Integer
   DepthLimit.Integer
   TextBudget.{ NodeLimit DepthLimit }
   Entry.String                ; an entry the secret reader reads

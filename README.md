@@ -33,3 +33,9 @@ The codec prints a bare symbol where a string has none of the characters that ne
 ## Features
 
 `datom` adds the Datom Codec derives to every type, and carries `nexus/datom`, `signal/datom` and `signal-communication-nexus/datom`. `tests/datom_contract.rs` runs under it.
+
+## Intake boundary
+
+`HoldIntake` closes admission for the public socket and the next Matrix poll. It does not cancel a call already admitted. `ReadIntake` reports running calls separately from durable unsettled records, a checkpoint classification, and short references for quarantined events. A hold is drained only when both call lists are empty. A limited timeline is not a checkpoint.
+
+For an explicitly supervised predecessor handoff, `QuarantinePriorIntake` is available on an otherwise settled held owner with an inherited cursor. It allows only a nonwaiting sync and retains short references without dispatching those events to Flow. Its complete checkpoint returns the owner to Held. `ResumeIntake` does not clear unsettled work, ignore a limited timeline, or adopt an inherited cursor without quarantine.

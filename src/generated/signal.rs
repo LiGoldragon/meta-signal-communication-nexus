@@ -8,6 +8,91 @@
 #[rustfmt::skip]
 extern crate alloc;
 #[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum IntakeMode {
+    Open,
+    Held,
+    Quarantining,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct IntakeCallId(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum IntakeCallKind {
+    PublicRequest,
+    MatrixBatch,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct IntakeCall {
+    pub intake_call_id: IntakeCallId,
+    pub intake_call_kind: IntakeCallKind,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct AdmittedCalls(pub alloc::vec::Vec<IntakeCall>);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct UnsettledCalls(pub alloc::vec::Vec<IntakeCall>);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum IntakeContinuity {
+    AwaitingCheckpoint,
+    CheckpointKept,
+    TimelineLimited,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct QuarantinedMessages(
+    pub alloc::vec::Vec<signal_communication_nexus::MessageReference>,
+);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct IntakeStatus {
+    pub intake_mode: IntakeMode,
+    pub admitted_calls: AdmittedCalls,
+    pub unsettled_calls: UnsettledCalls,
+    pub intake_continuity: IntakeContinuity,
+    pub quarantined_messages: QuarantinedMessages,
+}
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
@@ -216,6 +301,10 @@ pub enum ConfigurationRefusal {
 pub enum Input {
     Configure(Set),
     Show,
+    HoldIntake,
+    ReadIntake,
+    QuarantinePriorIntake,
+    ResumeIntake,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -226,6 +315,8 @@ pub enum Input {
 pub enum Output {
     Configured(Set),
     Shown(Configuration),
+    IntakeRead(IntakeStatus),
+    IntakeRefused(signal_communication_nexus::Diagnostic),
     ConfigureRefused(ConfigurationRefusal),
     Unobserved(nexus::Unobserved),
 }
@@ -234,6 +325,14 @@ pub enum Output {
 pub trait Answering {
     fn configure(&self, set: &Set) -> core::result::Result<Set, Output>;
     fn show(&self) -> core::result::Result<Configuration, Output>;
+    fn hold_intake(&self) -> core::result::Result<IntakeStatus, Output>;
+    fn read_intake(
+        &self,
+    ) -> core::result::Result<signal_communication_nexus::Diagnostic, Output>;
+    fn quarantine_prior_intake(
+        &self,
+    ) -> core::result::Result<ConfigurationRefusal, Output>;
+    fn resume_intake(&self) -> core::result::Result<nexus::Unobserved, Output>;
 }
 #[rustfmt::skip]
 pub trait Answerable {
@@ -251,6 +350,20 @@ impl Answerable for Input {
                     .map_or_else(|refusal| refusal, Output::Configured)
             }
             Input::Show => nexus.show().map_or_else(|refusal| refusal, Output::Shown),
+            Input::HoldIntake => {
+                nexus.hold_intake().map_or_else(|refusal| refusal, Output::IntakeRead)
+            }
+            Input::ReadIntake => {
+                nexus.read_intake().map_or_else(|refusal| refusal, Output::IntakeRefused)
+            }
+            Input::QuarantinePriorIntake => {
+                nexus
+                    .quarantine_prior_intake()
+                    .map_or_else(|refusal| refusal, Output::ConfigureRefused)
+            }
+            Input::ResumeIntake => {
+                nexus.resume_intake().map_or_else(|refusal| refusal, Output::Unobserved)
+            }
         }
     }
 }
