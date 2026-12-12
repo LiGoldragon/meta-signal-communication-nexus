@@ -210,3 +210,51 @@ fn intake_calls_round_trip_without_a_matrix_identifier() {
     assert_eq!(status.unsettled_calls.0[0].intake_call_id.0, 4);
     assert_eq!(status.quarantined_messages.0[0].0, "m123");
 }
+
+#[test]
+fn each_intake_call_has_its_own_typed_success() {
+    use meta_signal_communication_nexus::{Answerable, Answering, Configuration, IntakeStatus};
+    struct Fixture;
+    impl Answering for Fixture {
+        fn configure(&self, set: &Set) -> Result<Set, Output> {
+            Ok(set.clone())
+        }
+
+        fn show(&self) -> Result<Configuration, Output> {
+            panic!("the test only reads intake");
+        }
+
+        fn hold_intake(&self) -> Result<IntakeStatus, Output> {
+            self.read_intake()
+        }
+
+        fn read_intake(&self) -> Result<IntakeStatus, Output> {
+            Ok(read("{ Held [] [] CheckpointKept [] }"))
+        }
+
+        fn quarantine_prior_intake(&self) -> Result<IntakeStatus, Output> {
+            self.read_intake()
+        }
+
+        fn resume_intake(&self) -> Result<IntakeStatus, Output> {
+            self.read_intake()
+        }
+    }
+    let held = Fixture.read_intake().unwrap();
+    assert_eq!(
+        Input::HoldIntake.answer(&Fixture),
+        Output::IntakeHeld(held.clone())
+    );
+    assert_eq!(
+        Input::ReadIntake.answer(&Fixture),
+        Output::IntakeRead(held.clone())
+    );
+    assert_eq!(
+        Input::QuarantinePriorIntake.answer(&Fixture),
+        Output::PriorIntakeQuarantining(held.clone())
+    );
+    assert_eq!(
+        Input::ResumeIntake.answer(&Fixture),
+        Output::IntakeResumed(held)
+    );
+}

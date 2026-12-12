@@ -315,7 +315,10 @@ pub enum Input {
 pub enum Output {
     Configured(Set),
     Shown(Configuration),
+    IntakeHeld(IntakeStatus),
     IntakeRead(IntakeStatus),
+    PriorIntakeQuarantining(IntakeStatus),
+    IntakeResumed(IntakeStatus),
     IntakeRefused(signal_communication_nexus::Diagnostic),
     ConfigureRefused(ConfigurationRefusal),
     Unobserved(nexus::Unobserved),
@@ -326,13 +329,9 @@ pub trait Answering {
     fn configure(&self, set: &Set) -> core::result::Result<Set, Output>;
     fn show(&self) -> core::result::Result<Configuration, Output>;
     fn hold_intake(&self) -> core::result::Result<IntakeStatus, Output>;
-    fn read_intake(
-        &self,
-    ) -> core::result::Result<signal_communication_nexus::Diagnostic, Output>;
-    fn quarantine_prior_intake(
-        &self,
-    ) -> core::result::Result<ConfigurationRefusal, Output>;
-    fn resume_intake(&self) -> core::result::Result<nexus::Unobserved, Output>;
+    fn read_intake(&self) -> core::result::Result<IntakeStatus, Output>;
+    fn quarantine_prior_intake(&self) -> core::result::Result<IntakeStatus, Output>;
+    fn resume_intake(&self) -> core::result::Result<IntakeStatus, Output>;
 }
 #[rustfmt::skip]
 pub trait Answerable {
@@ -351,18 +350,20 @@ impl Answerable for Input {
             }
             Input::Show => nexus.show().map_or_else(|refusal| refusal, Output::Shown),
             Input::HoldIntake => {
-                nexus.hold_intake().map_or_else(|refusal| refusal, Output::IntakeRead)
+                nexus.hold_intake().map_or_else(|refusal| refusal, Output::IntakeHeld)
             }
             Input::ReadIntake => {
-                nexus.read_intake().map_or_else(|refusal| refusal, Output::IntakeRefused)
+                nexus.read_intake().map_or_else(|refusal| refusal, Output::IntakeRead)
             }
             Input::QuarantinePriorIntake => {
                 nexus
                     .quarantine_prior_intake()
-                    .map_or_else(|refusal| refusal, Output::ConfigureRefused)
+                    .map_or_else(|refusal| refusal, Output::PriorIntakeQuarantining)
             }
             Input::ResumeIntake => {
-                nexus.resume_intake().map_or_else(|refusal| refusal, Output::Unobserved)
+                nexus
+                    .resume_intake()
+                    .map_or_else(|refusal| refusal, Output::IntakeResumed)
             }
         }
     }

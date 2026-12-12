@@ -9,7 +9,10 @@ Signal
   ResumeIntake ]
 [ Configured.Set
   Shown.Configuration
+  IntakeHeld.IntakeStatus
   IntakeRead.IntakeStatus
+  PriorIntakeQuarantining.IntakeStatus
+  IntakeResumed.IntakeStatus
   IntakeRefused.Diagnostic
   ConfigureRefused.ConfigurationRefusal
   Unobserved.Unobserved ]
