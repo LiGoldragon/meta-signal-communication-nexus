@@ -164,7 +164,7 @@ checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 
 [[package]]
 name = "meta-signal-communication-nexus"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "datom-codec",
  "nexus",
@@ -355,8 +355,8 @@ dependencies = [
 
 [[package]]
 name = "signal-communication-nexus"
-version = "0.6.7"
-source = "git+https://github.com/LiGoldragon/signal-communication-nexus?rev=e6abe17f836ff8b26ea604f741c4c464fef578e4#e6abe17f836ff8b26ea604f741c4c464fef578e4"
+version = "0.6.8"
+source = "git+https://github.com/LiGoldragon/signal-communication-nexus?rev=77d5a95162f634c3f8705ec514ab79d756d02e80#77d5a95162f634c3f8705ec514ab79d756d02e80"
 dependencies = [
  "datom-codec",
  "nexus",
