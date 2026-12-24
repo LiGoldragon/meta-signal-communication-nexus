@@ -7,7 +7,9 @@ Signal
   ReadIntake
   QuarantinePriorIntake
   ResumeIntake
-  SettlePublicUnknown.IntakeCallId ]
+  SettlePublicUnknown.IntakeCallId
+  ConfigureMedia.MediaStorage
+  ReadMedia ]
 [ Configured.Set
   Shown.Configuration
   IntakeHeld.IntakeStatus
@@ -15,11 +17,18 @@ Signal
   PriorIntakeQuarantining.IntakeStatus
   IntakeResumed.IntakeStatus
   PublicUnknownRecorded.IntakeCallId
+  MediaConfigured.MediaStorage
+  MediaRead.MediaSetting
   PublicUnknownRefused.{ IntakeCallId PublicUnknownRefusal }
   IntakeRefused.Diagnostic
   ConfigureRefused.ConfigurationRefusal
-  Unobserved.Unobserved ]
-[ IntakeMode.[ Open Held Quarantining ]
+  Unobserved.Unobserved
+  MediaRefused.Diagnostic ]
+[ MediaDirectory.String       ; absolute local directory for private incoming pictures
+  MediaLimit.Integer          ; positive ceiling in bytes per picture
+  MediaStorage.{ MediaDirectory MediaLimit }
+  MediaSetting.[ Unset Set.MediaStorage ]
+  IntakeMode.[ Open Held Quarantining ]
   IntakeCallId.Integer
   IntakeCallKind.[ PublicRequest MatrixBatch ]
   PublicUnknownRefusal.[ NotHeld Running NotUnsettledPublicRequest Unrecorded.Diagnostic ]

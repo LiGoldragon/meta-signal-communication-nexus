@@ -1,4 +1,8 @@
 # Upgrades
+## 0.6.15
+
+Adds ConfigureMedia and ReadMedia for the incoming picture directory and byte
+ceiling. The existing Configuration and intake contracts keep their shapes.
 
 ## 0.6.6 — on Signal Communication 0.6.7 (sa40)
 

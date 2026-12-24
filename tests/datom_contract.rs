@@ -224,6 +224,17 @@ fn each_intake_call_has_its_own_typed_success() {
             panic!("the test only reads intake");
         }
 
+        fn configure_media(
+            &self,
+            storage: &meta_signal_communication_nexus::MediaStorage,
+        ) -> Result<meta_signal_communication_nexus::MediaStorage, Output> {
+            Ok(storage.clone())
+        }
+
+        fn read_media(&self) -> Result<meta_signal_communication_nexus::MediaSetting, Output> {
+            Ok(meta_signal_communication_nexus::MediaSetting::Unset)
+        }
+
         fn hold_intake(&self) -> Result<IntakeStatus, Output> {
             self.read_intake()
         }
@@ -244,6 +255,16 @@ fn each_intake_call_has_its_own_typed_success() {
             Ok(*id)
         }
     }
+    let media: meta_signal_communication_nexus::MediaStorage =
+        read("{ /var/lib/communication-media 33554432 }");
+    let configure = Input::ConfigureMedia(media.clone());
+    assert_round_trip(
+        "ConfigureMedia.{ /var/lib/communication-media 33554432 }",
+        &configure,
+    );
+    assert_round_trip("ReadMedia", &Input::ReadMedia);
+    assert_eq!(configure.answer(&Fixture), Output::MediaConfigured(media));
+    assert_eq!(Input::ReadMedia.answer(&Fixture), read("MediaRead.Unset"));
     let held = Fixture.read_intake().unwrap();
     assert_eq!(
         Input::HoldIntake.answer(&Fixture),

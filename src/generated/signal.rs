@@ -8,6 +8,40 @@
 #[rustfmt::skip]
 extern crate alloc;
 #[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct MediaDirectory(pub alloc::string::String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct MediaLimit(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct MediaStorage {
+    pub media_directory: MediaDirectory,
+    pub media_limit: MediaLimit,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum MediaSetting {
+    Unset,
+    Set(MediaStorage),
+}
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "datom",
@@ -318,6 +352,8 @@ pub enum Input {
     QuarantinePriorIntake,
     ResumeIntake,
     SettlePublicUnknown(IntakeCallId),
+    ConfigureMedia(MediaStorage),
+    ReadMedia,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -343,10 +379,13 @@ pub enum Output {
     PriorIntakeQuarantining(IntakeStatus),
     IntakeResumed(IntakeStatus),
     PublicUnknownRecorded(IntakeCallId),
+    MediaConfigured(MediaStorage),
+    MediaRead(MediaSetting),
     PublicUnknownRefused(PublicUnknownRefused_Data),
     IntakeRefused(signal_communication_nexus::Diagnostic),
     ConfigureRefused(ConfigurationRefusal),
     Unobserved(nexus::Unobserved),
+    MediaRefused(signal_communication_nexus::Diagnostic),
 }
 #[rustfmt::skip]
 #[allow(clippy::result_large_err, clippy::ptr_arg, clippy::borrowed_box)]
@@ -361,6 +400,11 @@ pub trait Answering {
         &self,
         intake_call_id: &IntakeCallId,
     ) -> core::result::Result<IntakeCallId, Output>;
+    fn configure_media(
+        &self,
+        media_storage: &MediaStorage,
+    ) -> core::result::Result<MediaStorage, Output>;
+    fn read_media(&self) -> core::result::Result<MediaSetting, Output>;
 }
 #[rustfmt::skip]
 pub trait Answerable {
@@ -398,6 +442,14 @@ impl Answerable for Input {
                 nexus
                     .settle_public_unknown(carried)
                     .map_or_else(|refusal| refusal, Output::PublicUnknownRecorded)
+            }
+            Input::ConfigureMedia(carried) => {
+                nexus
+                    .configure_media(carried)
+                    .map_or_else(|refusal| refusal, Output::MediaConfigured)
+            }
+            Input::ReadMedia => {
+                nexus.read_media().map_or_else(|refusal| refusal, Output::MediaRead)
             }
         }
     }
