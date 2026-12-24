@@ -6,19 +6,23 @@ Signal
   HoldIntake
   ReadIntake
   QuarantinePriorIntake
-  ResumeIntake ]
+  ResumeIntake
+  SettlePublicUnknown.IntakeCallId ]
 [ Configured.Set
   Shown.Configuration
   IntakeHeld.IntakeStatus
   IntakeRead.IntakeStatus
   PriorIntakeQuarantining.IntakeStatus
   IntakeResumed.IntakeStatus
+  PublicUnknownRecorded.IntakeCallId
+  PublicUnknownRefused.{ IntakeCallId PublicUnknownRefusal }
   IntakeRefused.Diagnostic
   ConfigureRefused.ConfigurationRefusal
   Unobserved.Unobserved ]
 [ IntakeMode.[ Open Held Quarantining ]
   IntakeCallId.Integer
   IntakeCallKind.[ PublicRequest MatrixBatch ]
+  PublicUnknownRefusal.[ NotHeld Running NotUnsettledPublicRequest Unrecorded.Diagnostic ]
   IntakeCall.{ IntakeCallId IntakeCallKind }
   AdmittedCalls.⟦ IntakeCall ⟧      ; work admitted before the hold and still running
   UnsettledCalls.⟦ IntakeCall ⟧     ; work not running whose external outcome is not established

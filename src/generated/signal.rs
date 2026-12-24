@@ -41,6 +41,18 @@ pub enum IntakeCallKind {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+pub enum PublicUnknownRefusal {
+    NotHeld,
+    Running,
+    NotUnsettledPublicRequest,
+    Unrecorded(signal_communication_nexus::Diagnostic),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub struct IntakeCall {
     pub intake_call_id: IntakeCallId,
     pub intake_call_kind: IntakeCallKind,
@@ -305,6 +317,17 @@ pub enum Input {
     ReadIntake,
     QuarantinePriorIntake,
     ResumeIntake,
+    SettlePublicUnknown(IntakeCallId),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct PublicUnknownRefused_Data {
+    pub intake_call_id: IntakeCallId,
+    pub public_unknown_refusal: PublicUnknownRefusal,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -319,6 +342,8 @@ pub enum Output {
     IntakeRead(IntakeStatus),
     PriorIntakeQuarantining(IntakeStatus),
     IntakeResumed(IntakeStatus),
+    PublicUnknownRecorded(IntakeCallId),
+    PublicUnknownRefused(PublicUnknownRefused_Data),
     IntakeRefused(signal_communication_nexus::Diagnostic),
     ConfigureRefused(ConfigurationRefusal),
     Unobserved(nexus::Unobserved),
@@ -332,6 +357,10 @@ pub trait Answering {
     fn read_intake(&self) -> core::result::Result<IntakeStatus, Output>;
     fn quarantine_prior_intake(&self) -> core::result::Result<IntakeStatus, Output>;
     fn resume_intake(&self) -> core::result::Result<IntakeStatus, Output>;
+    fn settle_public_unknown(
+        &self,
+        intake_call_id: &IntakeCallId,
+    ) -> core::result::Result<IntakeCallId, Output>;
 }
 #[rustfmt::skip]
 pub trait Answerable {
@@ -364,6 +393,11 @@ impl Answerable for Input {
                 nexus
                     .resume_intake()
                     .map_or_else(|refusal| refusal, Output::IntakeResumed)
+            }
+            Input::SettlePublicUnknown(carried) => {
+                nexus
+                    .settle_public_unknown(carried)
+                    .map_or_else(|refusal| refusal, Output::PublicUnknownRecorded)
             }
         }
     }

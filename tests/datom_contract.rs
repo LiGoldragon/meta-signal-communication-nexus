@@ -3,8 +3,8 @@
 
 use datom_codec::{Actualizing, Budget, Composing, Datomizable, Potential};
 use meta_signal_communication_nexus::{
-    Argument, Choosing, ConfigurationRefusal, Credential, Entry, Input, Listening, MatrixClient,
-    Output, OutputLimit, Pause, Program, Renderer, Set, Unthreaded,
+    Argument, Choosing, ConfigurationRefusal, Credential, Entry, Input, IntakeCallId, Listening,
+    MatrixClient, Output, OutputLimit, Pause, Program, Renderer, Set, Unthreaded,
 };
 use nexus::{Rejection, Unobserved};
 use protos::{Protosizable, ReaderBudget, Textualizable};
@@ -239,6 +239,10 @@ fn each_intake_call_has_its_own_typed_success() {
         fn resume_intake(&self) -> Result<IntakeStatus, Output> {
             self.read_intake()
         }
+
+        fn settle_public_unknown(&self, id: &IntakeCallId) -> Result<IntakeCallId, Output> {
+            Ok(id.clone())
+        }
     }
     let held = Fixture.read_intake().unwrap();
     assert_eq!(
@@ -256,5 +260,21 @@ fn each_intake_call_has_its_own_typed_success() {
     assert_eq!(
         Input::ResumeIntake.answer(&Fixture),
         Output::IntakeResumed(held)
+    );
+    assert_eq!(
+        Input::SettlePublicUnknown(IntakeCallId(4)).answer(&Fixture),
+        Output::PublicUnknownRecorded(IntakeCallId(4))
+    );
+}
+
+#[test]
+fn public_unknown_is_an_explicit_outcome_in_the_wire_contract() {
+    assert_round_trip(
+        "SettlePublicUnknown.12353",
+        &Input::SettlePublicUnknown(IntakeCallId(12353)),
+    );
+    assert_round_trip(
+        "PublicUnknownRecorded.12353",
+        &Output::PublicUnknownRecorded(IntakeCallId(12353)),
     );
 }
