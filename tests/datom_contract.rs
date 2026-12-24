@@ -241,7 +241,7 @@ fn each_intake_call_has_its_own_typed_success() {
         }
 
         fn settle_public_unknown(&self, id: &IntakeCallId) -> Result<IntakeCallId, Output> {
-            Ok(id.clone())
+            Ok(*id)
         }
     }
     let held = Fixture.read_intake().unwrap();
