@@ -58,7 +58,7 @@ Signal
   Unthreaded.Option<Faculty>   ; where his words in no thread go
   Program.String              ; a program the Nexus runs
   Argument.String
-  Renderer.{ Program ⟦ Argument ⟧ }  ; draws a chart: Mermaid on its input, a PNG on its output
+  Renderer.{ Program ⟦ Argument ⟧ }  ; draws a chart: Mermaid on its input, PNG in the file named by its last argument
   MatrixClient.Program        ; makes each Matrix call: its verb the one argument, a JSON request on its input, a JSON answer on its output
   Set.[ TextBudget
         Credential

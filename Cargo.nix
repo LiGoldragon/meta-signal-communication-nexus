@@ -1273,8 +1273,8 @@ rec {
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-communication-nexus";
-          rev = "75ad8432fec14c8347dc984af830ccc13adca8ab";
-          sha256 = "1hkd8qs572h6yjjl6b34qa33zj3cksqn9lgzf1af3zgzxjavs1q0";
+          rev = "45c43f975447835c524724c5ae6445cd62884d1e";
+          sha256 = "0jp1780rppwdvla6f6197g7jpqlqwnz4yqmx6mrsqwqd1jzqnmrk";
         };
         libName = "signal_communication_nexus";
         dependencies = [
