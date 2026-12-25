@@ -376,13 +376,6 @@ impl datom_codec::Keying for MatrixClient {
     }
 }
 #[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct OutputLimit(pub i64);
-#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "datom",
@@ -402,7 +395,6 @@ pub enum Set {
     Unthreaded(Unthreaded),
     Renderer(Renderer),
     MatrixClient(MatrixClient),
-    OutputLimit(OutputLimit),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -424,7 +416,6 @@ pub struct Configuration {
     pub unthreaded_option: core::option::Option<Unthreaded>,
     pub renderer_option: core::option::Option<Renderer>,
     pub matrix_client_option: core::option::Option<MatrixClient>,
-    pub output_limit_option: core::option::Option<OutputLimit>,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -555,7 +546,7 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-3896979728928506388i64),
+    ::signal::ContractDigest(-5979846497627736099i64),
     &[::signal_communication_nexus::DIGEST, ::nexus::DIGEST],
 );
 #[rustfmt::skip]

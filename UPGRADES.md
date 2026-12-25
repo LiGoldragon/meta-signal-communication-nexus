@@ -1,11 +1,15 @@
 # Upgrades
 
-## 0.7.0 — Communication configuration on the new Ethos
+## 0.8.0 — Communication configuration on the new Ethos
 
 Regenerated from Ethos Zero 54.0.0 and Signal 20.0.0. The configured
 `MediaSetting` is written `MediaStorage`, formerly `Set`. Move the
 ordinary and meta contracts and their clients together; the greeting
 changes. Write bare strings without guillemets.
+
+The shared process call takes its output limit from Signal. Do not send
+`Configure.OutputLimit`. The paired Nexus upgrades the last stored
+Configuration format by dropping that field alone.
 
 ## 0.6.15
 

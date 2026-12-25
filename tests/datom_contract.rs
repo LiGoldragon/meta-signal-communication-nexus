@@ -4,7 +4,7 @@
 use datom_codec::{Actualizing, Budget, Composing, Datomizable, Potential};
 use meta_signal_communication_nexus::{
     Argument, Choosing, ConfigurationRefusal, Credential, Entry, Input, IntakeCallId, Listening,
-    MatrixClient, Output, OutputLimit, Pause, Program, Renderer, Set, Unthreaded,
+    MatrixClient, Output, Pause, Program, Renderer, Set, Unthreaded,
 };
 use nexus::{Rejection, Unobserved};
 use protos::{Protosizable, ReaderBudget, Textualizable};
@@ -149,11 +149,16 @@ fn matrix_client_round_trips_through_text() {
 }
 
 #[test]
-fn configured_output_limit_round_trips_through_text() {
-    assert_round_trip(
-        "Configured.OutputLimit.16777216",
-        &Output::Configured(Set::OutputLimit(OutputLimit(16_777_216))),
-    );
+fn the_shared_process_limit_is_not_a_setting() {
+    let error = Potential::<Input>::from("Configure.OutputLimit.8388608")
+        .actualize(&mut Budget {
+            remaining: 4096,
+            reader: ReaderBudget::try_from(4096usize).unwrap(),
+            depth: 0,
+            maximum_depth: 64,
+        })
+        .expect_err("the shared bound cannot be set here");
+    assert_eq!(error.path, vec![1]);
 }
 
 #[test]
