@@ -55,7 +55,7 @@ fn faculty(role: &str, domain: &str) -> Faculty {
 #[test]
 fn password_credential_round_trips_through_text() {
     assert_canonical(
-        "Configure.Credential.Password.«matrix.org/machine»",
+        "Configure.Credential.Password.matrix.org/machine",
         "Configure.Credential.Password.matrix.org/machine",
         &Input::Configure(Set::Credential(Credential::Password(Entry(
             "matrix.org/machine".into(),
@@ -66,7 +66,7 @@ fn password_credential_round_trips_through_text() {
 #[test]
 fn access_token_credential_round_trips_through_text() {
     assert_canonical(
-        "Configure.Credential.AccessToken.«matrix.org/machine»",
+        "Configure.Credential.AccessToken.matrix.org/machine",
         "Configure.Credential.AccessToken.matrix.org/machine",
         &Input::Configure(Set::Credential(Credential::AccessToken(Entry(
             "matrix.org/machine".into(),
@@ -175,10 +175,10 @@ fn an_unanswered_call_round_trips_as_unobserved() {
 #[test]
 fn a_transport_rejection_round_trips_as_unobserved() {
     for (text, rejection) in [
-        ("Unobserved.Rejected.Unadmitted", Rejection::Unadmitted),
-        ("Unobserved.Rejected.Undecodable", Rejection::Undecodable),
+        ("Unobserved.Rejection.Unadmitted", Rejection::Unadmitted),
+        ("Unobserved.Rejection.Undecodable", Rejection::Undecodable),
     ] {
-        assert_round_trip(text, &Output::Unobserved(Unobserved::Rejected(rejection)));
+        assert_round_trip(text, &Output::Unobserved(Unobserved::Rejection(rejection)));
     }
 }
 

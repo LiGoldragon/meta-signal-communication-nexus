@@ -1,4 +1,12 @@
 # Upgrades
+
+## 0.7.0 — Communication configuration on the new Ethos
+
+Regenerated from Ethos Zero 54.0.0 and Signal 20.0.0. The configured
+`MediaSetting` is written `MediaStorage`, formerly `Set`. Move the
+ordinary and meta contracts and their clients together; the greeting
+changes. Write bare strings without guillemets.
+
 ## 0.6.15
 
 Adds ConfigureMedia and ReadMedia for the incoming picture directory and byte

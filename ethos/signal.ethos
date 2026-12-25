@@ -22,12 +22,12 @@ Signal
   PublicUnknownRefused.{ IntakeCallId PublicUnknownRefusal }
   IntakeRefused.Diagnostic
   ConfigureRefused.ConfigurationRefusal
-  Unobserved.Unobserved
+  Unobserved
   MediaRefused.Diagnostic ]
 [ MediaDirectory.String       ; absolute local directory for private incoming pictures
   MediaLimit.Integer          ; positive ceiling in bytes per picture
   MediaStorage.{ MediaDirectory MediaLimit }
-  MediaSetting.[ Unset Set.MediaStorage ]
+  MediaSetting.[ Unset MediaStorage ]
   IntakeMode.[ Open Held Quarantining ]
   IntakeCallId.Integer
   IntakeCallKind.[ PublicRequest MatrixBatch ]
