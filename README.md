@@ -34,14 +34,10 @@ The codec prints a bare symbol where a string has none of the characters that ne
 
 `datom` adds the Datom Codec derives to every type, and carries `nexus/datom`, `signal/datom` and `signal-communication-nexus/datom`. `tests/datom_contract.rs` runs under it.
 
-## Intake boundary
+## Intake
 
-`HoldIntake` closes admission for the public socket and the next Matrix poll. It does not cancel a call already admitted. `ReadIntake` reports running calls separately from durable unsettled records, a checkpoint classification, and short references for quarantined events. A hold is drained only when both call lists are empty. A limited timeline is not a checkpoint.
+`HoldIntake` stops the public requests and the next listen; a request already taken in goes on to its end. `ResumeIntake` lets both in again. The mode is kept in memory alone: every start is `Open`. `ReadIntake`, like the other two, answers the mode, how many requests are running, what the last listen came to, and what was missed since the start: `OlderLeftOut` when more came between two listens than one holds, `Unplaced.EventId` for a message in no kept thread while `Unthreaded` is `None`, `UnknownEdit.EventId` for an edit of a message that is not in the inbox, `OtherAccount.UserId` for a message of another account, and `Untold.{ MessageReference Diagnostic }` for a message that is in the inbox and that Flow did not take.
 
-For an explicitly supervised predecessor handoff, `QuarantinePriorIntake` is available on an otherwise settled held owner with an inherited cursor. It allows only a nonwaiting sync and retains short references without dispatching those events to Flow. Its complete checkpoint returns the owner to Held. `ResumeIntake` does not clear unsettled work, ignore a limited timeline, or adopt an inherited cursor without quarantine.
-
-`SettlePublicUnknown.<id>` records an unsettled public request's outcome as
-unknown while intake is Held. It acts on one ID. It neither retries the
-request nor claims success or failure. `PublicUnknownRecorded.<id>` attests
-to the durable unknown record; submitting the same settlement again while
-Held reads back that record. This does not resume intake.
+```datom
+IntakeRead.{ Open 0 Heard [ Untold.{ CAp- «the Flow program ended with exit code 1» } ] }
+```

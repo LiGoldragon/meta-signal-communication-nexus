@@ -3,8 +3,9 @@
 
 use datom_codec::{Actualizing, Budget, Composing, Datomizable, Potential};
 use meta_signal_communication_nexus::{
-    Argument, Choosing, ConfigurationRefusal, Credential, Entry, Input, IntakeCallId, Listening,
-    MatrixClient, Output, Pause, Program, Renderer, Set, Unthreaded,
+    Argument, Choosing, ConfigurationRefusal, Credential, Entry, Input, IntakeMode, IntakeStatus,
+    LastListen, Listening, MatrixClient, Output, Pause, Program, Renderer, RunningRequests, Set,
+    Unthreaded,
 };
 use nexus::{Rejection, Unobserved};
 use protos::{Protosizable, ReaderBudget, Textualizable};
@@ -196,111 +197,44 @@ fn a_translator_setting_refusal_remains_a_domain_refusal() {
 }
 
 #[test]
-fn intake_calls_round_trip_without_a_matrix_identifier() {
+fn intake_calls_round_trip() {
     for (written, input) in [
         ("HoldIntake", Input::HoldIntake),
         ("ReadIntake", Input::ReadIntake),
-        ("QuarantinePriorIntake", Input::QuarantinePriorIntake),
         ("ResumeIntake", Input::ResumeIntake),
     ] {
         assert_round_trip(written, &input);
     }
+}
+
+#[test]
+fn the_intake_reads_with_what_was_missed() {
     let status: Output = read(
-        "IntakeRead.{ Held [ { 9 MatrixBatch } ] [ { 4 PublicRequest } ] CheckpointKept [ m123 ] }",
+        "IntakeRead.{ Open 1 Unheard.Refused.{ 403 M_FORBIDDEN } [ OlderLeftOut Unplaced.$a UnknownEdit.$b OtherAccount.@other:example.org Untold.{ CAp- «Flow is down» } ] }",
     );
     let Output::IntakeRead(status) = status else {
-        panic!("the read did not return intake custody");
+        panic!("the read did not return the intake");
     };
-    assert_eq!(status.admitted_calls.0[0].intake_call_id.0, 9);
-    assert_eq!(status.unsettled_calls.0[0].intake_call_id.0, 4);
-    assert_eq!(status.quarantined_messages.0[0].0, "m123");
+    assert_eq!(status.intake_mode, IntakeMode::Open);
+    assert_eq!(status.running_requests.0, 1);
+    assert!(matches!(status.last_listen, LastListen::Unheard(_)));
+    assert_eq!(status.missed_vector.len(), 5);
+    assert_eq!(
+        read::<Output>("IntakeHeld.{ Held 0 Unmade [] }"),
+        Output::IntakeHeld(IntakeStatus {
+            intake_mode: IntakeMode::Held,
+            running_requests: RunningRequests(0),
+            last_listen: LastListen::Unmade,
+            missed_vector: Vec::new(),
+        })
+    );
 }
 
 #[test]
-fn each_intake_call_has_its_own_typed_success() {
-    use meta_signal_communication_nexus::{Answerable, Answering, Configuration, IntakeStatus};
-    struct Fixture;
-    impl Answering for Fixture {
-        fn configure(&self, set: &Set) -> Result<Set, Output> {
-            Ok(set.clone())
-        }
-
-        fn show(&self) -> Result<Configuration, Output> {
-            panic!("the test only reads intake");
-        }
-
-        fn configure_media(
-            &self,
-            storage: &meta_signal_communication_nexus::MediaStorage,
-        ) -> Result<meta_signal_communication_nexus::MediaStorage, Output> {
-            Ok(storage.clone())
-        }
-
-        fn read_media(&self) -> Result<meta_signal_communication_nexus::MediaSetting, Output> {
-            Ok(meta_signal_communication_nexus::MediaSetting::Unset)
-        }
-
-        fn hold_intake(&self) -> Result<IntakeStatus, Output> {
-            self.read_intake()
-        }
-
-        fn read_intake(&self) -> Result<IntakeStatus, Output> {
-            Ok(read("{ Held [] [] CheckpointKept [] }"))
-        }
-
-        fn quarantine_prior_intake(&self) -> Result<IntakeStatus, Output> {
-            self.read_intake()
-        }
-
-        fn resume_intake(&self) -> Result<IntakeStatus, Output> {
-            self.read_intake()
-        }
-
-        fn settle_public_unknown(&self, id: &IntakeCallId) -> Result<IntakeCallId, Output> {
-            Ok(*id)
-        }
-    }
-    let media: meta_signal_communication_nexus::MediaStorage =
-        read("{ /var/lib/communication-media 33554432 }");
-    let configure = Input::ConfigureMedia(media.clone());
+fn media_calls_round_trip() {
     assert_round_trip(
         "ConfigureMedia.{ /var/lib/communication-media 33554432 }",
-        &configure,
+        &Input::ConfigureMedia(read("{ /var/lib/communication-media 33554432 }")),
     );
     assert_round_trip("ReadMedia", &Input::ReadMedia);
-    assert_eq!(configure.answer(&Fixture), Output::MediaConfigured(media));
-    assert_eq!(Input::ReadMedia.answer(&Fixture), read("MediaRead.Unset"));
-    let held = Fixture.read_intake().unwrap();
-    assert_eq!(
-        Input::HoldIntake.answer(&Fixture),
-        Output::IntakeHeld(held.clone())
-    );
-    assert_eq!(
-        Input::ReadIntake.answer(&Fixture),
-        Output::IntakeRead(held.clone())
-    );
-    assert_eq!(
-        Input::QuarantinePriorIntake.answer(&Fixture),
-        Output::PriorIntakeQuarantining(held.clone())
-    );
-    assert_eq!(
-        Input::ResumeIntake.answer(&Fixture),
-        Output::IntakeResumed(held)
-    );
-    assert_eq!(
-        Input::SettlePublicUnknown(IntakeCallId(4)).answer(&Fixture),
-        Output::PublicUnknownRecorded(IntakeCallId(4))
-    );
-}
-
-#[test]
-fn public_unknown_is_an_explicit_outcome_in_the_wire_contract() {
-    assert_round_trip(
-        "SettlePublicUnknown.12353",
-        &Input::SettlePublicUnknown(IntakeCallId(12353)),
-    );
-    assert_round_trip(
-        "PublicUnknownRecorded.12353",
-        &Output::PublicUnknownRecorded(IntakeCallId(12353)),
-    );
 }

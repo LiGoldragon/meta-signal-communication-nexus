@@ -61,7 +61,6 @@ pub enum MediaSetting {
 pub enum IntakeMode {
     Open,
     Held,
-    Quarantining,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -69,16 +68,19 @@ pub enum IntakeMode {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct IntakeCallId(pub i64);
+pub struct RunningRequests(pub i64);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub enum IntakeCallKind {
-    PublicRequest,
-    MatrixBatch,
+pub enum LastListen {
+    Unmade,
+    Heard,
+    Unsigned(signal_communication_nexus::Failure),
+    Unheard(signal_communication_nexus::Failure),
+    Unobserved(nexus::Unobserved),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -86,11 +88,9 @@ pub enum IntakeCallKind {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub enum PublicUnknownRefusal {
-    NotHeld,
-    Running,
-    NotUnsettledPublicRequest,
-    Unrecorded(signal_communication_nexus::Diagnostic),
+pub struct Untold_Data {
+    pub message_reference: signal_communication_nexus::MessageReference,
+    pub diagnostic: signal_communication_nexus::Diagnostic,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -98,44 +98,13 @@ pub enum PublicUnknownRefusal {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct IntakeCall {
-    pub intake_call_id: IntakeCallId,
-    pub intake_call_kind: IntakeCallKind,
+pub enum Missed {
+    OlderLeftOut,
+    Unplaced(signal_communication_nexus::EventId),
+    UnknownEdit(signal_communication_nexus::EventId),
+    OtherAccount(signal_communication_nexus::UserId),
+    Untold(Untold_Data),
 }
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct AdmittedCalls(pub alloc::vec::Vec<IntakeCall>);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct UnsettledCalls(pub alloc::vec::Vec<IntakeCall>);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub enum IntakeContinuity {
-    AwaitingCheckpoint,
-    CheckpointKept,
-    TimelineLimited,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct QuarantinedMessages(
-    pub alloc::vec::Vec<signal_communication_nexus::MessageReference>,
-);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -144,10 +113,9 @@ pub struct QuarantinedMessages(
 )]
 pub struct IntakeStatus {
     pub intake_mode: IntakeMode,
-    pub admitted_calls: AdmittedCalls,
-    pub unsettled_calls: UnsettledCalls,
-    pub intake_continuity: IntakeContinuity,
-    pub quarantined_messages: QuarantinedMessages,
+    pub running_requests: RunningRequests,
+    pub last_listen: LastListen,
+    pub missed_vector: alloc::vec::Vec<Missed>,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -439,21 +407,9 @@ pub enum Input {
     Show,
     HoldIntake,
     ReadIntake,
-    QuarantinePriorIntake,
     ResumeIntake,
-    SettlePublicUnknown(IntakeCallId),
     ConfigureMedia(MediaStorage),
     ReadMedia,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct PublicUnknownRefused_Data {
-    pub intake_call_id: IntakeCallId,
-    pub public_unknown_refusal: PublicUnknownRefusal,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -466,13 +422,9 @@ pub enum Output {
     Shown(Configuration),
     IntakeHeld(IntakeStatus),
     IntakeRead(IntakeStatus),
-    PriorIntakeQuarantining(IntakeStatus),
     IntakeResumed(IntakeStatus),
-    PublicUnknownRecorded(IntakeCallId),
     MediaConfigured(MediaStorage),
     MediaRead(MediaSetting),
-    PublicUnknownRefused(PublicUnknownRefused_Data),
-    IntakeRefused(signal_communication_nexus::Diagnostic),
     ConfigureRefused(ConfigurationRefusal),
     Unobserved(nexus::Unobserved),
     MediaRefused(signal_communication_nexus::Diagnostic),
@@ -484,12 +436,7 @@ pub trait Answering {
     fn show(&self) -> core::result::Result<Configuration, Output>;
     fn hold_intake(&self) -> core::result::Result<IntakeStatus, Output>;
     fn read_intake(&self) -> core::result::Result<IntakeStatus, Output>;
-    fn quarantine_prior_intake(&self) -> core::result::Result<IntakeStatus, Output>;
     fn resume_intake(&self) -> core::result::Result<IntakeStatus, Output>;
-    fn settle_public_unknown(
-        &self,
-        intake_call_id: &IntakeCallId,
-    ) -> core::result::Result<IntakeCallId, Output>;
     fn configure_media(
         &self,
         media_storage: &MediaStorage,
@@ -518,20 +465,10 @@ impl Answerable for Input {
             Input::ReadIntake => {
                 nexus.read_intake().map_or_else(|refusal| refusal, Output::IntakeRead)
             }
-            Input::QuarantinePriorIntake => {
-                nexus
-                    .quarantine_prior_intake()
-                    .map_or_else(|refusal| refusal, Output::PriorIntakeQuarantining)
-            }
             Input::ResumeIntake => {
                 nexus
                     .resume_intake()
                     .map_or_else(|refusal| refusal, Output::IntakeResumed)
-            }
-            Input::SettlePublicUnknown(carried) => {
-                nexus
-                    .settle_public_unknown(carried)
-                    .map_or_else(|refusal| refusal, Output::PublicUnknownRecorded)
             }
             Input::ConfigureMedia(carried) => {
                 nexus
@@ -546,7 +483,7 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-5979846497627736099i64),
+    ::signal::ContractDigest(1960086958883345726i64),
     &[::signal_communication_nexus::DIGEST, ::nexus::DIGEST],
 );
 #[rustfmt::skip]

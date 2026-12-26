@@ -1,26 +1,20 @@
 Signal
-[ :signal_communication_nexus:[ Faculty Diagnostic MessageReference ]
+[ :signal_communication_nexus:[ Faculty Diagnostic MessageReference EventId UserId Failure ]
   :nexus:[ Unobserved ] ]
 [ Configure.Set
   Show
   HoldIntake
   ReadIntake
-  QuarantinePriorIntake
   ResumeIntake
-  SettlePublicUnknown.IntakeCallId
   ConfigureMedia.MediaStorage
   ReadMedia ]
 [ Configured.Set
   Shown.Configuration
   IntakeHeld.IntakeStatus
   IntakeRead.IntakeStatus
-  PriorIntakeQuarantining.IntakeStatus
   IntakeResumed.IntakeStatus
-  PublicUnknownRecorded.IntakeCallId
   MediaConfigured.MediaStorage
   MediaRead.MediaSetting
-  PublicUnknownRefused.{ IntakeCallId PublicUnknownRefusal }
-  IntakeRefused.Diagnostic
   ConfigureRefused.ConfigurationRefusal
   Unobserved
   MediaRefused.Diagnostic ]
@@ -28,18 +22,19 @@ Signal
   MediaLimit.Integer          ; positive ceiling in bytes per picture
   MediaStorage.{ MediaDirectory MediaLimit }
   MediaSetting.[ Unset MediaStorage ]
-  IntakeMode.[ Open Held Quarantining ]
-  IntakeCallId.Integer
-  IntakeCallKind.[ PublicRequest MatrixBatch ]
-  PublicUnknownRefusal.[ NotHeld Running NotUnsettledPublicRequest Unrecorded.Diagnostic ]
-  IntakeCall.{ IntakeCallId IntakeCallKind }
-  AdmittedCalls.⟦ IntakeCall ⟧      ; work admitted before the hold and still running
-  UnsettledCalls.⟦ IntakeCall ⟧     ; work not running whose external outcome is not established
-  IntakeContinuity.[ AwaitingCheckpoint
-                     CheckpointKept
-                     TimelineLimited ]
-  QuarantinedMessages.⟦ MessageReference ⟧
-  IntakeStatus.{ IntakeMode AdmittedCalls UnsettledCalls IntakeContinuity QuarantinedMessages }
+  IntakeMode.[ Open Held ]     ; held: no request is taken in and he is not listened to; kept in memory alone, so every start is Open
+  RunningRequests.Integer     ; requests not yet answered, and what he wrote not yet handed on: a stop lets them end
+  LastListen.[ Unmade               ; since the start
+               Heard
+               Unsigned.Failure
+               Unheard.Failure
+               Unobserved ]
+  Missed.[ OlderLeftOut                       ; more came between two listens than one holds: the oldest were not heard
+           Unplaced.EventId                   ; in no kept thread, while Unthreaded is None
+           UnknownEdit.EventId                ; an edit of a message that is not in the inbox
+           OtherAccount.UserId                ; written by an account besides his and the machine's
+           Untold.{ MessageReference Diagnostic } ]  ; in the inbox, and Flow did not take the notice
+  IntakeStatus.{ IntakeMode RunningRequests LastListen ⟦ Missed ⟧ }  ; what was missed since the start
   NodeLimit.Integer
   DepthLimit.Integer
   TextBudget.{ NodeLimit DepthLimit }

@@ -1,5 +1,15 @@
 # Upgrades
 
+## 0.9.0 — the intake is kept in memory alone
+
+`QuarantinePriorIntake` and `SettlePublicUnknown` go, with their answers and
+refusals, and with the kept calls, their continuity and the quarantined
+messages. `HoldIntake`, `ReadIntake` and `ResumeIntake` stay, and answer
+`IntakeStatus.{ IntakeMode RunningRequests LastListen ⟦ Missed ⟧ }`: the
+mode, the requests running, what the last listen came to, and what was
+missed since the start. No intake is held over a start. The greeting
+changes: the Nexus, its translator and its clients move together.
+
 ## 0.8.0 — Communication configuration on the new Ethos
 
 Regenerated from Ethos Zero 54.0.0 and Signal 20.0.0. The configured
