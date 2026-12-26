@@ -594,7 +594,7 @@ rec {
       };
       "meta-signal-communication-nexus" = rec {
         crateName = "meta-signal-communication-nexus";
-        version = "0.9.1";
+        version = "0.10.0";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "meta_signal_communication_nexus";
@@ -639,13 +639,18 @@ rec {
           }
           {
             name = "translator-contract";
-            packageId = "translator-contract";
+            packageId = "translator-contract 0.1.0";
+            rename = "calls";
+          }
+          {
+            name = "translator-contract";
+            packageId = "translator-contract 0.9.0";
             optional = true;
             usesDefaultFeatures = false;
           }
         ];
         features = {
-          "datom" = [ "dep:datom-codec" "dep:protos" "nexus/datom" "signal/datom" "signal-communication-nexus/datom" ];
+          "datom" = [ "dep:datom-codec" "dep:protos" "nexus/datom" "signal/datom" "signal-communication-nexus/datom" "calls/datom" ];
           "translating" = [ "dep:translator-contract" "dep:shared-translator" ];
         };
         resolvedDefaultFeatures = [ "datom" "default" "translating" ];
@@ -1268,13 +1273,13 @@ rec {
       };
       "signal-communication-nexus" = rec {
         crateName = "signal-communication-nexus";
-        version = "0.8.0";
+        version = "0.9.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-communication-nexus";
-          rev = "81eada66250d73d6cff96908bb9b8bdb570b36aa";
-          sha256 = "03j1bbh5srfw59p5c7zd2yy0sdhc7p1ycwxv8j5pgjvrlrxyxki6";
+          rev = "ce20e326186bdcd32e5b443a5a1ca1bb37ee25f7";
+          sha256 = "0j35nlxp89pd7yd08m5a2n783g0xs6385zj42k4v94zc5k9418qi";
         };
         libName = "signal_communication_nexus";
         dependencies = [
@@ -1304,9 +1309,20 @@ rec {
             packageId = "signal";
             usesDefaultFeatures = false;
           }
+          {
+            name = "translator-contract";
+            packageId = "translator-contract 0.1.0";
+            rename = "calls";
+          }
+          {
+            name = "translator-contract";
+            packageId = "translator-contract 0.1.0";
+            optional = true;
+            usesDefaultFeatures = false;
+          }
         ];
         features = {
-          "datom" = [ "dep:datom-codec" "dep:protos" "nexus/datom" "signal/datom" ];
+          "datom" = [ "dep:datom-codec" "dep:protos" "nexus/datom" "signal/datom" "calls/datom" ];
           "translating" = [ "dep:translator-contract" "dep:shared-translator" ];
         };
         resolvedDefaultFeatures = [ "datom" ];
@@ -1544,7 +1560,46 @@ rec {
           "unix" = [ "dep:libc" "dep:nix" ];
         };
       };
-      "translator-contract" = rec {
+      "translator-contract 0.1.0" = rec {
+        crateName = "translator-contract";
+        version = "0.1.0";
+        edition = "2024";
+        workspace_member = null;
+        src = pkgs.fetchgit {
+          url = "https://github.com/LiGoldragon/translator";
+          rev = "9bfaef9aa0220d5b70388ea8e6eb90ef82b6a163";
+          sha256 = "01fl1a8dvlili7bfww6zxmyqjqdh7jpbs5b5mwxcmsafjxan581z";
+        };
+        libName = "translator_contract";
+        dependencies = [
+          {
+            name = "datom-codec";
+            packageId = "datom-codec";
+            optional = true;
+          }
+          {
+            name = "nexus";
+            packageId = "nexus";
+            usesDefaultFeatures = false;
+          }
+          {
+            name = "rkyv";
+            packageId = "rkyv";
+            usesDefaultFeatures = false;
+            features = [ "std" "bytecheck" "little_endian" "pointer_width_32" "unaligned" ];
+          }
+          {
+            name = "signal";
+            packageId = "signal";
+            usesDefaultFeatures = false;
+          }
+        ];
+        features = {
+          "datom" = [ "dep:datom-codec" "nexus/datom" "signal/datom" ];
+        };
+        resolvedDefaultFeatures = [ "datom" ];
+      };
+      "translator-contract 0.9.0" = rec {
         crateName = "translator-contract";
         version = "0.9.0";
         edition = "2024";

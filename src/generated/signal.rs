@@ -78,8 +78,19 @@ pub struct RunningRequests(pub i64);
 pub enum LastListen {
     Unmade,
     Heard,
-    Unsigned(signal_communication_nexus::Failure),
-    Unheard(signal_communication_nexus::Failure),
+    Unsigned(signal_communication_nexus::SigningFailure),
+    Unheard(signal_communication_nexus::MatrixFailure),
+    Unobserved(nexus::Unobserved),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum Untaken {
+    CallFailure(signal_communication_nexus::CallFailure),
+    Answered(calls::StandardOutput),
     Unobserved(nexus::Unobserved),
 }
 #[rustfmt::skip]
@@ -90,7 +101,7 @@ pub enum LastListen {
 )]
 pub struct Untold_Data {
     pub message_reference: signal_communication_nexus::MessageReference,
-    pub diagnostic: signal_communication_nexus::Diagnostic,
+    pub untaken: Untaken,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -176,24 +187,6 @@ pub enum Credential {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 #[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
-pub struct SecretReader(pub alloc::string::String);
-#[cfg(feature = "datom")]
-#[rustfmt::skip]
-impl datom_codec::Keying for SecretReader {
-    fn as_word(&self) -> &str {
-        datom_codec::Keying::as_word(&self.0)
-    }
-    fn from_word(word: &str) -> Self {
-        Self(datom_codec::Keying::from_word(word))
-    }
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Living(pub alloc::string::String);
 #[cfg(feature = "datom")]
 #[rustfmt::skip]
@@ -216,24 +209,6 @@ pub struct Device(pub alloc::string::String);
 #[cfg(feature = "datom")]
 #[rustfmt::skip]
 impl datom_codec::Keying for Device {
-    fn as_word(&self) -> &str {
-        datom_codec::Keying::as_word(&self.0)
-    }
-    fn from_word(word: &str) -> Self {
-        Self(datom_codec::Keying::from_word(word))
-    }
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
-pub struct FlowProgram(pub alloc::string::String);
-#[cfg(feature = "datom")]
-#[rustfmt::skip]
-impl datom_codec::Keying for FlowProgram {
     fn as_word(&self) -> &str {
         datom_codec::Keying::as_word(&self.0)
     }
@@ -280,70 +255,6 @@ pub enum Choosing {
 )]
 pub struct Unthreaded(pub core::option::Option<signal_communication_nexus::Faculty>);
 #[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
-pub struct Program(pub alloc::string::String);
-#[cfg(feature = "datom")]
-#[rustfmt::skip]
-impl datom_codec::Keying for Program {
-    fn as_word(&self) -> &str {
-        datom_codec::Keying::as_word(&self.0)
-    }
-    fn from_word(word: &str) -> Self {
-        Self(datom_codec::Keying::from_word(word))
-    }
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
-pub struct Argument(pub alloc::string::String);
-#[cfg(feature = "datom")]
-#[rustfmt::skip]
-impl datom_codec::Keying for Argument {
-    fn as_word(&self) -> &str {
-        datom_codec::Keying::as_word(&self.0)
-    }
-    fn from_word(word: &str) -> Self {
-        Self(datom_codec::Keying::from_word(word))
-    }
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct Renderer {
-    pub program: Program,
-    pub argument_vector: alloc::vec::Vec<Argument>,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
-pub struct MatrixClient(pub Program);
-#[cfg(feature = "datom")]
-#[rustfmt::skip]
-impl datom_codec::Keying for MatrixClient {
-    fn as_word(&self) -> &str {
-        datom_codec::Keying::as_word(&self.0)
-    }
-    fn from_word(word: &str) -> Self {
-        Self(datom_codec::Keying::from_word(word))
-    }
-}
-#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "datom",
@@ -352,17 +263,13 @@ impl datom_codec::Keying for MatrixClient {
 pub enum Set {
     TextBudget(TextBudget),
     Credential(Credential),
-    SecretReader(SecretReader),
     Living(Living),
     Device(Device),
-    FlowProgram(FlowProgram),
     Listening(Listening),
     CallTimeout(CallTimeout),
     Pause(Pause),
     Choosing(Choosing),
     Unthreaded(Unthreaded),
-    Renderer(Renderer),
-    MatrixClient(MatrixClient),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -373,17 +280,13 @@ pub enum Set {
 pub struct Configuration {
     pub text_budget_option: core::option::Option<TextBudget>,
     pub credential_option: core::option::Option<Credential>,
-    pub secret_reader_option: core::option::Option<SecretReader>,
     pub living_option: core::option::Option<Living>,
     pub device_option: core::option::Option<Device>,
-    pub flow_program_option: core::option::Option<FlowProgram>,
     pub listening_option: core::option::Option<Listening>,
     pub call_timeout_option: core::option::Option<CallTimeout>,
     pub pause_option: core::option::Option<Pause>,
     pub choosing_option: core::option::Option<Choosing>,
     pub unthreaded_option: core::option::Option<Unthreaded>,
-    pub renderer_option: core::option::Option<Renderer>,
-    pub matrix_client_option: core::option::Option<MatrixClient>,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -483,8 +386,8 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(1960086958883345726i64),
-    &[::signal_communication_nexus::DIGEST, ::nexus::DIGEST],
+    ::signal::ContractDigest(5768460502324927487i64),
+    &[::signal_communication_nexus::DIGEST, ::calls::DIGEST, ::nexus::DIGEST],
 );
 #[rustfmt::skip]
 impl ::signal::Contracted for Input {

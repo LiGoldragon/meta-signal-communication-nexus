@@ -1,5 +1,6 @@
 Signal
-[ :signal_communication_nexus:[ Faculty Diagnostic MessageReference EventId UserId Failure ]
+[ :signal_communication_nexus:[ Faculty Diagnostic MessageReference EventId UserId CallFailure MatrixFailure SigningFailure ]
+  :calls:[ StandardOutput ]
   :nexus:[ Unobserved ] ]
 [ Configure.Set
   Show
@@ -26,14 +27,17 @@ Signal
   RunningRequests.Integer     ; requests not yet answered, and what he wrote not yet handed on: a stop lets them end
   LastListen.[ Unmade               ; since the start
                Heard
-               Unsigned.Failure
-               Unheard.Failure
+               Unsigned.SigningFailure
+               Unheard.MatrixFailure
                Unobserved ]
+  Untaken.[ CallFailure                       ; of the Flow program
+            Answered.StandardOutput           ; Flow said this, and it is no taking
+            Unobserved ]
   Missed.[ OlderLeftOut                       ; more came between two listens than one holds: the oldest were not heard
            Unplaced.EventId                   ; in no kept thread, while Unthreaded is None
            UnknownEdit.EventId                ; an edit of a message that is not in the inbox
            OtherAccount.UserId                ; written by an account besides his and the machine's
-           Untold.{ MessageReference Diagnostic } ]  ; in the inbox, and Flow did not take the notice
+           Untold.{ MessageReference Untaken } ]  ; in the inbox, and Flow did not take the notice
   IntakeStatus.{ IntakeMode RunningRequests LastListen ⟦ Missed ⟧ }  ; what was missed since the start
   NodeLimit.Integer
   DepthLimit.Integer
@@ -41,46 +45,32 @@ Signal
   Entry.String                ; an entry the secret reader reads
   Credential.[ Password.Entry      ; its first line the account's password
                AccessToken.Entry ] ; its first line an access token of the account
-  SecretReader.String         ; the program that reads the entry
   Living.String               ; his Matrix user id: the one account whose words are heard, and the one besides the machine a room posted to may hold
   Device.String               ; the device the Nexus signs in as
-  FlowProgram.String          ; the program his words are delivered through
   Listening.Integer           ; seconds one listen waits on the homeserver
   CallTimeout.Integer         ; seconds a call may take beyond its own waiting
   Pause.Integer               ; seconds before a failed listen is tried again
   Choosing.[ Everyone
              Listed.⟦ Faculty ⟧ ]
   Unthreaded.Option<Faculty>   ; where his words in no thread go
-  Program.String              ; a program the Nexus runs
-  Argument.String
-  Renderer.{ Program ⟦ Argument ⟧ }  ; draws a chart: Mermaid on its input, PNG in the file named by its last argument
-  MatrixClient.Program        ; makes each Matrix call: its verb the one argument, a JSON request on its input, a JSON answer on its output
   Set.[ TextBudget
         Credential
-        SecretReader
         Living
         Device
-        FlowProgram
         Listening
         CallTimeout
         Pause
         Choosing
-        Unthreaded
-        Renderer
-        MatrixClient ]
+        Unthreaded ]
   Configuration.{ Option<TextBudget>
                   Option<Credential>
-                  Option<SecretReader>
                   Option<Living>
                   Option<Device>
-                  Option<FlowProgram>
                   Option<Listening>
                   Option<CallTimeout>
                   Option<Pause>
                   Option<Choosing>
-                  Option<Unthreaded>
-                  Option<Renderer>
-                  Option<MatrixClient> }
+                  Option<Unthreaded> }
   ConfigurationRefusal.[ InvalidTextBudget.TextBudget
                          TranslatorSetting
                          Unrecorded.Diagnostic ] ]

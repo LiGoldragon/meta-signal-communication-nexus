@@ -3,9 +3,8 @@
 
 use datom_codec::{Actualizing, Budget, Composing, Datomizable, Potential};
 use meta_signal_communication_nexus::{
-    Argument, Choosing, ConfigurationRefusal, Credential, Entry, Input, IntakeMode, IntakeStatus,
-    LastListen, Listening, MatrixClient, Output, Pause, Program, Renderer, RunningRequests, Set,
-    Unthreaded,
+    Choosing, ConfigurationRefusal, Credential, Entry, Input, IntakeMode, IntakeStatus, LastListen,
+    Listening, Output, Pause, RunningRequests, Set, Unthreaded,
 };
 use nexus::{Rejection, Unobserved};
 use protos::{Protosizable, ReaderBudget, Textualizable};
@@ -128,37 +127,15 @@ fn configured_pause_round_trips_through_text() {
 }
 
 #[test]
-fn renderer_round_trips_through_text() {
-    assert_canonical(
-        "Configure.Renderer.{ /run/current-system/sw/bin/communication-render [ «{ default white 2 1600 4000 }» ] }",
-        "Configure.Renderer.{\n  /run/current-system/sw/bin/communication-render\n  [ «{ default white 2 1600 4000 }» ] }",
-        &Input::Configure(Set::Renderer(Renderer {
-            program: Program("/run/current-system/sw/bin/communication-render".into()),
-            argument_vector: vec![Argument("{ default white 2 1600 4000 }".into())],
-        })),
-    );
-}
-
-#[test]
-fn matrix_client_round_trips_through_text() {
-    assert_round_trip(
-        "Configure.MatrixClient./run/current-system/sw/bin/communication-matrix",
-        &Input::Configure(Set::MatrixClient(MatrixClient(Program(
-            "/run/current-system/sw/bin/communication-matrix".into(),
-        )))),
-    );
-}
-
-#[test]
-fn the_shared_process_limit_is_not_a_setting() {
-    let error = Potential::<Input>::from("Configure.OutputLimit.8388608")
+fn a_program_is_not_a_setting() {
+    let error = Potential::<Input>::from("Configure.SecretReader.gopass")
         .actualize(&mut Budget {
             remaining: 4096,
             reader: ReaderBudget::try_from(4096usize).unwrap(),
             depth: 0,
             maximum_depth: 64,
         })
-        .expect_err("the shared bound cannot be set here");
+        .expect_err("the translator is tuned to its programs");
     assert_eq!(error.path, vec![1]);
 }
 
@@ -210,7 +187,7 @@ fn intake_calls_round_trip() {
 #[test]
 fn the_intake_reads_with_what_was_missed() {
     let status: Output = read(
-        "IntakeRead.{ Open 1 Unheard.Refused.{ 403 M_FORBIDDEN } [ OlderLeftOut Unplaced.$a UnknownEdit.$b OtherAccount.@other:example.org Untold.{ CAp- «Flow is down» } ] }",
+        "IntakeRead.{ Open 1 Unheard.Refused.{ 403 M_FORBIDDEN } [ OlderLeftOut Unplaced.$a UnknownEdit.$b OtherAccount.@other:example.org Untold.{ CAp- CallFailure.Stopped.TimedOut } Untold.{ CAq- Answered.«SendRefused.{ no such faculty }» } Untold.{ CAr- Unobserved.Unanswered } ] }",
     );
     let Output::IntakeRead(status) = status else {
         panic!("the read did not return the intake");
@@ -218,7 +195,7 @@ fn the_intake_reads_with_what_was_missed() {
     assert_eq!(status.intake_mode, IntakeMode::Open);
     assert_eq!(status.running_requests.0, 1);
     assert!(matches!(status.last_listen, LastListen::Unheard(_)));
-    assert_eq!(status.missed_vector.len(), 5);
+    assert_eq!(status.missed_vector.len(), 7);
     assert_eq!(
         read::<Output>("IntakeHeld.{ Held 0 Unmade [] }"),
         Output::IntakeHeld(IntakeStatus {

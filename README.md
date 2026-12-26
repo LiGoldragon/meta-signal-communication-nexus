@@ -1,12 +1,12 @@
 # meta-signal-communication-nexus
 
-The Communication Nexus's meta wire contract: its configuration, set one value at a time, and the readout of what is recorded. The text budget is the translator's own setting, which the translator answers itself; every other setting is the Nexus's.
+The Communication Nexus's meta wire contract: its configuration, set one value at a time, and the readout of what is recorded. The text budget is the translator's own setting, which the translator answers itself; every other setting is the Nexus's. The programs each call is made through are none of these: the translator is tuned to them, on its own tuning socket.
 
 Every type is generated from `ethos/signal.ethos` by Ethos Zero 54.0.0 into `src/generated/signal.rs`; the `generated` check regenerates it and refuses a committed file that differs. `Faculty`, the faculty name alone `{ Role Domain }`, and `Diagnostic` are imported from `signal-communication-nexus`, and `Unobserved` from `nexus`.
 
 ## Inputs
 
-`Configure.Set` sets one value; `Show` asks for the whole configuration. `Set` is one of `TextBudget`, `Credential.[ Password.Entry AccessToken.Entry ]` (the entry the account's secret is kept in, and which secret its first line is: the account's password or an access token of it), `SecretReader`, `Living` (his Matrix user id: the one account whose words are heard, and the one account besides the machine a room the Nexus posts to may hold), `Device`, `FlowProgram`, `Listening` (seconds one listen waits), `CallTimeout`, `Pause` (seconds before a failed listen is tried again), `Choosing.[ Everyone Listed.⟦ Faculty ⟧ ]`, `Unthreaded.Option<Faculty>` (where his words in no thread go), `Renderer.{ Program ⟦ Argument ⟧ }` (the program that draws a chart, run with its arguments and the Mermaid chart on its input; it writes its PNG into the file named by its last argument), `MatrixClient.Program` (the program each Matrix call is made through: its verb the one argument, a JSON request on its input, a JSON answer on its output).
+`Configure.Set` sets one value; `Show` asks for the whole configuration. `Set` is one of `TextBudget`, `Credential.[ Password.Entry AccessToken.Entry ]` (the entry the account's secret is kept in, and which secret its first line is: the account's password or an access token of it), `Living` (his Matrix user id: the one account whose words are heard, and the one account besides the machine a room the Nexus posts to may hold), `Device`, `Listening` (seconds one listen waits), `CallTimeout`, `Pause` (seconds before a failed listen is tried again), `Choosing.[ Everyone Listed.⟦ Faculty ⟧ ]`, `Unthreaded.Option<Faculty>` (where his words in no thread go).
 
 ```datom
 Configure.Credential.Password.matrix.org/machine
@@ -14,7 +14,6 @@ Configure.Credential.AccessToken.matrix.org/machine
 Configure.Choosing.Listed.[ { Code Communication } { Direction System } ]
 Configure.Unthreaded.Some.{ Direction System }
 Configure.Unthreaded.None
-Configure.Renderer.{ /run/current-system/sw/bin/communication-render [ «{ default white 2 1600 4000 }» ] }
 Configure.Listening.30
 Show
 ```
@@ -36,8 +35,8 @@ The codec prints a bare symbol where a string has none of the characters that ne
 
 ## Intake
 
-`HoldIntake` stops the public requests and the next listen; a request already taken in goes on to its end. `ResumeIntake` lets both in again. The mode is kept in memory alone: every start is `Open`. `ReadIntake`, like the other two, answers the mode, how many requests are running, what the last listen came to, and what was missed since the start: `OlderLeftOut` when more came between two listens than one holds, `Unplaced.EventId` for a message in no kept thread while `Unthreaded` is `None`, `UnknownEdit.EventId` for an edit of a message that is not in the inbox, `OtherAccount.UserId` for a message of another account, and `Untold.{ MessageReference Diagnostic }` for a message that is in the inbox and that Flow did not take.
+`HoldIntake` stops the public requests and the next listen; a request already taken in goes on to its end. `ResumeIntake` lets both in again. The mode is kept in memory alone: every start is `Open`. `ReadIntake`, like the other two, answers the mode, how many requests are running, what the last listen came to, and what was missed since the start: `OlderLeftOut` when more came between two listens than one holds, `Unplaced.EventId` for a message in no kept thread while `Unthreaded` is `None`, `UnknownEdit.EventId` for an edit of a message that is not in the inbox, `OtherAccount.UserId` for a message of another account, and `Untold.{ MessageReference Untaken }` for a message that is in the inbox and that Flow did not take: the Flow program gave no answer (`CallFailure`), Flow answered something else (`Answered`, its words whole), or the translator gave no outcome (`Unobserved`).
 
 ```datom
-IntakeRead.{ Open 0 Heard [ Untold.{ CAp- «the Flow program ended with exit code 1» } ] }
+IntakeRead.{ Open 0 Heard [ Untold.{ CAp- CallFailure.Stopped.TimedOut } ] }
 ```

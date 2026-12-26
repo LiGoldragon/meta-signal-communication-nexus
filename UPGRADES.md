@@ -1,5 +1,9 @@
 # Upgrades
 
+## 0.10.0 — the programs are the translator's
+
+`Configure.SecretReader`, `FlowProgram`, `Renderer` and `MatrixClient` are gone, and gone from `Configuration`: the translator is tuned to them on its own socket. `LastListen.Unsigned` carries a `SigningFailure`, `Unheard` a `MatrixFailure`, and `Missed.Untold` an `Untaken.[ CallFailure Answered.StandardOutput Unobserved ]` in place of its text.
+
 ## 0.9.1 — on signal-communication-nexus 0.8.0
 
 A repin alone: no type of this contract changes.
