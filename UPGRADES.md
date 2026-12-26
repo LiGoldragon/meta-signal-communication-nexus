@@ -1,5 +1,9 @@
 # Upgrades
 
+## 0.11.1 — on the translator as it was mended
+
+No type changes: the revision of `translator-contract` moves to 1bfe083.
+
 ## 0.11.0 — on the chosen translator alone
 
 `Set.TextBudget`, and the first field of `Configuration` with it, are gone: a text is read within its own length. `ConfigureRefused` carries the `Diagnostic` alone, and the output `Unobserved`, which the Nexus never gave, is gone. So is the feature `translating`.
