@@ -1,5 +1,9 @@
 # Upgrades
 
+## 0.9.1 — on signal-communication-nexus 0.8.0
+
+A repin alone: no type of this contract changes.
+
 ## 0.9.0 — the intake is kept in memory alone
 
 `QuarantinePriorIntake` and `SettlePublicUnknown` go, with their answers and
