@@ -3,12 +3,11 @@
 
 use datom_codec::{Actualizing, Budget, Composing, Datomizable, Potential};
 use meta_signal_communication_nexus::{
-    Choosing, ConfigurationRefusal, Credential, Entry, Input, IntakeMode, IntakeStatus, LastListen,
-    Listening, Output, Pause, RunningRequests, Set, Unthreaded,
+    Choosing, Credential, Entry, Input, IntakeMode, IntakeStatus, LastListen, Listening, Output,
+    Pause, RunningRequests, Set, Unthreaded,
 };
-use nexus::{Rejection, Unobserved};
 use protos::{Protosizable, ReaderBudget, Textualizable};
-use signal_communication_nexus::{Domain, Faculty, Role};
+use signal_communication_nexus::{Diagnostic, Domain, Faculty, Role};
 
 fn text<T: Datomizable>(value: &T) -> String {
     value.datomize(Vec::new()).protosize().textualize()
@@ -140,36 +139,10 @@ fn a_program_is_not_a_setting() {
 }
 
 #[test]
-fn an_unsubmitted_call_round_trips_as_unobserved() {
+fn a_setting_that_was_not_recorded_is_refused_with_its_reason() {
     assert_round_trip(
-        "Unobserved.Unsubmitted",
-        &Output::Unobserved(Unobserved::Unsubmitted),
-    );
-}
-
-#[test]
-fn an_unanswered_call_round_trips_as_unobserved() {
-    assert_round_trip(
-        "Unobserved.Unanswered",
-        &Output::Unobserved(Unobserved::Unanswered),
-    );
-}
-
-#[test]
-fn a_transport_rejection_round_trips_as_unobserved() {
-    for (text, rejection) in [
-        ("Unobserved.Rejection.Unadmitted", Rejection::Unadmitted),
-        ("Unobserved.Rejection.Undecodable", Rejection::Undecodable),
-    ] {
-        assert_round_trip(text, &Output::Unobserved(Unobserved::Rejection(rejection)));
-    }
-}
-
-#[test]
-fn a_translator_setting_refusal_remains_a_domain_refusal() {
-    assert_round_trip(
-        "ConfigureRefused.TranslatorSetting",
-        &Output::ConfigureRefused(ConfigurationRefusal::TranslatorSetting),
+        "ConfigureRefused.«the store is full»",
+        &Output::ConfigureRefused(Diagnostic("the store is full".into())),
     );
 }
 

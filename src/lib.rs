@@ -1,9 +1,6 @@
 //! The Communication Nexus's meta vocabulary: its configuration, set one
-//! value at a time, and the readout of what is recorded. The text budget is
-//! the translator's own setting, which the translator answers itself; every
-//! other setting is the Nexus's. An unobserved emission is answered
-//! separately, not as a refusal: `Unsubmitted` and `Rejection` mean nothing was
-//! done, and only `Unanswered` leaves unknown whether the setting was recorded.
+//! value at a time, and the readout of what is recorded; and its intake, held,
+//! read and let go on.
 
 // The generated `Output` carries the whole `Configuration` in one variant,
 // which is the contract's shape; the lint is allowed for it.
@@ -15,29 +12,5 @@ mod generated {
 
 pub use generated::signal::*;
 
-/// The contract’s authored Ethos. Both ends greet with the generated digest.
+/// The contract’s authored Ethos.
 pub const ETHOS: &str = include_str!("../ethos/signal.ethos");
-
-/// The translator carries each call to the Nexus as it was read: the
-/// Nexus's socket keeps nobody out, so the caller goes no further.
-#[cfg(feature = "translating")]
-impl translator_contract::Enveloping for Input {
-    type Caller = shared_translator::Caller;
-    type Input = Input;
-    type Response = Output;
-
-    fn enveloped(_caller: shared_translator::Caller, input: Input) -> Self {
-        input
-    }
-}
-
-/// Each answer is written back as it came: every answer the Nexus gives is
-/// one of the contract's outputs.
-#[cfg(feature = "translating")]
-impl translator_contract::Answered for Output {
-    type Output = Output;
-
-    fn answered(response: Output) -> Result<Output, translator_contract::NexusFailure> {
-        Ok(response)
-    }
-}

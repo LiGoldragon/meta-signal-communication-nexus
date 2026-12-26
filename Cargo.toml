@@ -1,6 +1,6 @@
 [package]
 name = "meta-signal-communication-nexus"
-version = "0.10.0"
+version = "0.11.0"
 edition = "2024"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
@@ -9,21 +9,17 @@ publish = false
 
 [features]
 default = []
-datom = ["dep:datom-codec", "dep:protos", "nexus/datom", "signal/datom", "signal-communication-nexus/datom", "calls/datom"]
-# The translator carries the contract's calls through the shared adapter.
-translating = ["dep:translator-contract", "dep:shared-translator"]
+datom = ["dep:datom-codec", "dep:protos", "nexus/datom", "signal/datom", "signal-communication-nexus/datom", "translator-contract/datom"]
 
 [dependencies]
-signal-communication-nexus = { git = "https://github.com/LiGoldragon/signal-communication-nexus", rev = "ce20e326186bdcd32e5b443a5a1ca1bb37ee25f7", default-features = false }
+signal-communication-nexus = { git = "https://github.com/LiGoldragon/signal-communication-nexus", rev = "1ee72991e3654d7a459d398bc0e489251a815f99", default-features = false }
 signal = { git = "https://github.com/LiGoldragon/signal", rev = "96e32521f36ea84992d21f12369a21605502f339", default-features = false }
 nexus = { git = "https://github.com/LiGoldragon/nexus", rev = "ee666a19cf9897391101625e2974cb51cc4938f5", default-features = false }
 # How a call of a program ends, by name.
-calls = { package = "translator-contract", git = "https://github.com/LiGoldragon/translator", rev = "9bfaef9aa0220d5b70388ea8e6eb90ef82b6a163" }
+translator-contract = { git = "https://github.com/LiGoldragon/translator", rev = "9bfaef9aa0220d5b70388ea8e6eb90ef82b6a163" }
 rkyv = { version = "0.8", default-features = false, features = ["std", "bytecheck", "little_endian", "pointer_width_32", "unaligned"] }
 datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "af2c61709a13ed0d6b1b708ad7ac230918fb415b", optional = true }
 protos = { git = "https://github.com/LiGoldragon/protos", rev = "ad0264ba8929758e43fd0be1cf2d79a893326d4a", optional = true }
-translator-contract = { git = "https://github.com/LiGoldragon/translator", rev = "b12f2e732ad79e92bcd8b08c7f794869d2b6557d", default-features = false, optional = true }
-shared-translator = { package = "translator", git = "https://github.com/LiGoldragon/translator", rev = "a14353a7a592263e852d9ad4f0af588da82e9b62", default-features = false, optional = true }
 
 [lints.rust]
 unsafe_code = "forbid"

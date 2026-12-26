@@ -1,6 +1,6 @@
 Signal
 [ :signal_communication_nexus:[ Faculty Diagnostic MessageReference EventId UserId CallFailure MatrixFailure SigningFailure ]
-  :calls:[ StandardOutput ]
+  :translator_contract:[ StandardOutput ]
   :nexus:[ Unobserved ] ]
 [ Configure.Set
   Show
@@ -16,8 +16,7 @@ Signal
   IntakeResumed.IntakeStatus
   MediaConfigured.MediaStorage
   MediaRead.MediaSetting
-  ConfigureRefused.ConfigurationRefusal
-  Unobserved
+  ConfigureRefused.Diagnostic
   MediaRefused.Diagnostic ]
 [ MediaDirectory.String       ; absolute local directory for private incoming pictures
   MediaLimit.Integer          ; positive ceiling in bytes per picture
@@ -39,9 +38,6 @@ Signal
            OtherAccount.UserId                ; written by an account besides his and the machine's
            Untold.{ MessageReference Untaken } ]  ; in the inbox, and Flow did not take the notice
   IntakeStatus.{ IntakeMode RunningRequests LastListen ⟦ Missed ⟧ }  ; what was missed since the start
-  NodeLimit.Integer
-  DepthLimit.Integer
-  TextBudget.{ NodeLimit DepthLimit }
   Entry.String                ; an entry the secret reader reads
   Credential.[ Password.Entry      ; its first line the account's password
                AccessToken.Entry ] ; its first line an access token of the account
@@ -53,8 +49,7 @@ Signal
   Choosing.[ Everyone
              Listed.⟦ Faculty ⟧ ]
   Unthreaded.Option<Faculty>   ; where his words in no thread go
-  Set.[ TextBudget
-        Credential
+  Set.[ Credential
         Living
         Device
         Listening
@@ -62,15 +57,11 @@ Signal
         Pause
         Choosing
         Unthreaded ]
-  Configuration.{ Option<TextBudget>
-                  Option<Credential>
+  Configuration.{ Option<Credential>
                   Option<Living>
                   Option<Device>
                   Option<Listening>
                   Option<CallTimeout>
                   Option<Pause>
                   Option<Choosing>
-                  Option<Unthreaded> }
-  ConfigurationRefusal.[ InvalidTextBudget.TextBudget
-                         TranslatorSetting
-                         Unrecorded.Diagnostic ] ]
+                  Option<Unthreaded> } ]

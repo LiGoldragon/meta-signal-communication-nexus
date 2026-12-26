@@ -1,12 +1,12 @@
 # meta-signal-communication-nexus
 
-The Communication Nexus's meta wire contract: its configuration, set one value at a time, and the readout of what is recorded. The text budget is the translator's own setting, which the translator answers itself; every other setting is the Nexus's. The programs each call is made through are none of these: the translator is tuned to them, on its own tuning socket.
+The Communication Nexus's meta wire contract: its configuration, set one value at a time, and the readout of what is recorded. The programs each call is made through are none of these: the translator is tuned to them, on its own tuning socket.
 
 Every type is generated from `ethos/signal.ethos` by Ethos Zero 54.0.0 into `src/generated/signal.rs`; the `generated` check regenerates it and refuses a committed file that differs. `Faculty`, the faculty name alone `{ Role Domain }`, and `Diagnostic` are imported from `signal-communication-nexus`, and `Unobserved` from `nexus`.
 
 ## Inputs
 
-`Configure.Set` sets one value; `Show` asks for the whole configuration. `Set` is one of `TextBudget`, `Credential.[ Password.Entry AccessToken.Entry ]` (the entry the account's secret is kept in, and which secret its first line is: the account's password or an access token of it), `Living` (his Matrix user id: the one account whose words are heard, and the one account besides the machine a room the Nexus posts to may hold), `Device`, `Listening` (seconds one listen waits), `CallTimeout`, `Pause` (seconds before a failed listen is tried again), `Choosing.[ Everyone Listed.⟦ Faculty ⟧ ]`, `Unthreaded.Option<Faculty>` (where his words in no thread go).
+`Configure.Set` sets one value; `Show` asks for the whole configuration. `Set` is one of `Credential.[ Password.Entry AccessToken.Entry ]` (the entry the account's secret is kept in, and which secret its first line is: the account's password or an access token of it), `Living` (his Matrix user id: the one account whose words are heard, and the one account besides the machine a room the Nexus posts to may hold), `Device`, `Listening` (seconds one listen waits), `CallTimeout`, `Pause` (seconds before a failed listen is tried again), `Choosing.[ Everyone Listed.⟦ Faculty ⟧ ]`, `Unthreaded.Option<Faculty>` (where his words in no thread go).
 
 ```datom
 Configure.Credential.Password.matrix.org/machine
@@ -20,11 +20,10 @@ Show
 
 ## Outputs
 
-`Configured.Set` answers a `Configure` with the value recorded, `Shown.Configuration` answers `Show` with every setting as an `Option`, and `ConfigureRefused.ConfigurationRefusal` is `InvalidTextBudget.TextBudget`, `TranslatorSetting` or `Unrecorded.Diagnostic`. `Unobserved`, imported from `nexus` as `:nexus:[ Unobserved ]`, answers a call whose outcome the Nexus did not observe (`Unsubmitted`, `Rejection` or `Unanswered`); it is the contract's own output beside the refusal, and `Unanswered` does not say whether the setting was recorded.
+`Configured.Set` answers a `Configure` with the value recorded, `Shown.Configuration` answers `Show` with every setting as an `Option`, and `ConfigureRefused.Diagnostic` says why a value was not recorded. A translator that had no answer of the Nexus writes how it went instead: `Unsubmitted`, nothing was done, or `Unanswered`, it is not known whether it was.
 
 ```datom
 Configured.Pause.10
-Unobserved.Unanswered
 ```
 
 The codec prints a bare symbol where a string has none of the characters that need guillemets (`Password.matrix.org/machine` reads and prints as `Password.matrix.org/machine`), and refuses that string in guillemets. It prints a headed structure with a next layer with its elements beneath the head, two spaces in from where the head starts (`Configure.Choosing.Listed.[\n  { Code Communication }\n  { Direction System } ]`); the compact and the canonical forms read to the same value.

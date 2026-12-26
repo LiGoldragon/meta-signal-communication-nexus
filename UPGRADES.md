@@ -1,5 +1,9 @@
 # Upgrades
 
+## 0.11.0 — on the chosen translator alone
+
+`Set.TextBudget`, and the first field of `Configuration` with it, are gone: a text is read within its own length. `ConfigureRefused` carries the `Diagnostic` alone, and the output `Unobserved`, which the Nexus never gave, is gone. So is the feature `translating`.
+
 ## 0.10.0 — the programs are the translator's
 
 `Configure.SecretReader`, `FlowProgram`, `Renderer` and `MatrixClient` are gone, and gone from `Configuration`: the translator is tuned to them on its own socket. `LastListen.Unsigned` carries a `SigningFailure`, `Unheard` a `MatrixFailure`, and `Missed.Untold` an `Untaken.[ CallFailure Answered.StandardOutput Unobserved ]` in place of its text.

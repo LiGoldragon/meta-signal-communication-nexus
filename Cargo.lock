@@ -3,12 +3,6 @@
 version = 4
 
 [[package]]
-name = "bitflags"
-version = "2.13.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
-
-[[package]]
 name = "bumpalo"
 version = "3.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -74,16 +68,6 @@ name = "equivalent"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
-
-[[package]]
-name = "errno"
-version = "0.3.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
-dependencies = [
- "libc",
- "windows-sys",
-]
 
 [[package]]
 name = "ethos-zero"
@@ -158,20 +142,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "libc"
-version = "0.2.191"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
-
-[[package]]
-name = "linux-raw-sys"
-version = "0.12.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
-
-[[package]]
 name = "meta-signal-communication-nexus"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "datom-codec",
  "nexus",
@@ -179,9 +151,7 @@ dependencies = [
  "rkyv",
  "signal",
  "signal-communication-nexus",
- "translator",
- "translator-contract 0.1.0",
- "translator-contract 0.9.0",
+ "translator-contract",
 ]
 
 [[package]]
@@ -330,19 +300,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "rustix"
-version = "1.1.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
-dependencies = [
- "bitflags",
- "errno",
- "libc",
- "linux-raw-sys",
- "windows-sys",
-]
-
-[[package]]
 name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -362,15 +319,15 @@ dependencies = [
 
 [[package]]
 name = "signal-communication-nexus"
-version = "0.9.0"
-source = "git+https://github.com/LiGoldragon/signal-communication-nexus?rev=ce20e326186bdcd32e5b443a5a1ca1bb37ee25f7#ce20e326186bdcd32e5b443a5a1ca1bb37ee25f7"
+version = "0.10.0"
+source = "git+https://github.com/LiGoldragon/signal-communication-nexus?rev=1ee72991e3654d7a459d398bc0e489251a815f99#1ee72991e3654d7a459d398bc0e489251a815f99"
 dependencies = [
  "datom-codec",
  "nexus",
  "protos",
  "rkyv",
  "signal",
- "translator-contract 0.1.0",
+ "translator-contract",
 ]
 
 [[package]]
@@ -443,31 +400,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "translator"
-version = "0.16.0"
-source = "git+https://github.com/LiGoldragon/translator?rev=a14353a7a592263e852d9ad4f0af588da82e9b62#a14353a7a592263e852d9ad4f0af588da82e9b62"
-dependencies = [
- "rkyv",
- "rustix",
- "signal",
-]
-
-[[package]]
 name = "translator-contract"
 version = "0.1.0"
 source = "git+https://github.com/LiGoldragon/translator?rev=9bfaef9aa0220d5b70388ea8e6eb90ef82b6a163#9bfaef9aa0220d5b70388ea8e6eb90ef82b6a163"
 dependencies = [
  "datom-codec",
- "nexus",
- "rkyv",
- "signal",
-]
-
-[[package]]
-name = "translator-contract"
-version = "0.9.0"
-source = "git+https://github.com/LiGoldragon/translator?rev=b12f2e732ad79e92bcd8b08c7f794869d2b6557d#b12f2e732ad79e92bcd8b08c7f794869d2b6557d"
-dependencies = [
  "nexus",
  "rkyv",
  "signal",
@@ -531,19 +468,4 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e"
 dependencies = [
  "unicode-ident",
-]
-
-[[package]]
-name = "windows-link"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
-
-[[package]]
-name = "windows-sys"
-version = "0.61.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
-dependencies = [
- "windows-link",
 ]

@@ -90,7 +90,7 @@ pub enum LastListen {
 )]
 pub enum Untaken {
     CallFailure(signal_communication_nexus::CallFailure),
-    Answered(calls::StandardOutput),
+    Answered(translator_contract::StandardOutput),
     Unobserved(nexus::Unobserved),
 }
 #[rustfmt::skip]
@@ -127,30 +127,6 @@ pub struct IntakeStatus {
     pub running_requests: RunningRequests,
     pub last_listen: LastListen,
     pub missed_vector: alloc::vec::Vec<Missed>,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct NodeLimit(pub i64);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct DepthLimit(pub i64);
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub struct TextBudget {
-    pub node_limit: NodeLimit,
-    pub depth_limit: DepthLimit,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -261,7 +237,6 @@ pub struct Unthreaded(pub core::option::Option<signal_communication_nexus::Facul
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum Set {
-    TextBudget(TextBudget),
     Credential(Credential),
     Living(Living),
     Device(Device),
@@ -278,7 +253,6 @@ pub enum Set {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub struct Configuration {
-    pub text_budget_option: core::option::Option<TextBudget>,
     pub credential_option: core::option::Option<Credential>,
     pub living_option: core::option::Option<Living>,
     pub device_option: core::option::Option<Device>,
@@ -287,17 +261,6 @@ pub struct Configuration {
     pub pause_option: core::option::Option<Pause>,
     pub choosing_option: core::option::Option<Choosing>,
     pub unthreaded_option: core::option::Option<Unthreaded>,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
-pub enum ConfigurationRefusal {
-    InvalidTextBudget(TextBudget),
-    TranslatorSetting,
-    Unrecorded(signal_communication_nexus::Diagnostic),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -328,8 +291,7 @@ pub enum Output {
     IntakeResumed(IntakeStatus),
     MediaConfigured(MediaStorage),
     MediaRead(MediaSetting),
-    ConfigureRefused(ConfigurationRefusal),
-    Unobserved(nexus::Unobserved),
+    ConfigureRefused(signal_communication_nexus::Diagnostic),
     MediaRefused(signal_communication_nexus::Diagnostic),
 }
 #[rustfmt::skip]
@@ -386,8 +348,12 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(5768460502324927487i64),
-    &[::signal_communication_nexus::DIGEST, ::calls::DIGEST, ::nexus::DIGEST],
+    ::signal::ContractDigest(5476218260684380939i64),
+    &[
+        ::signal_communication_nexus::DIGEST,
+        ::translator_contract::DIGEST,
+        ::nexus::DIGEST,
+    ],
 );
 #[rustfmt::skip]
 impl ::signal::Contracted for Input {
