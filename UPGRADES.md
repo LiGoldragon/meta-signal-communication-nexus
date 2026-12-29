@@ -1,5 +1,15 @@
 # Upgrades
 
+## 0.12.0 — Logos
+
+The declaration is now `logos/signal.logos`, checked with Logos Zero 55.0.0.
+Use the Rust constant `LOGOS` in place of `ETHOS` to read its source. The
+contract's declaration content is unchanged. This release pins
+`signal-communication-nexus` 0.11.0 (`7c8fbea`); the other peer pins stay fixed.
+
+The `translator-contract` pin remains `1bfe083`, a revision of Translator's
+`night/translator-chosen` branch. That branch must remain available.
+
 ## 0.11.1 — on the translator as it was mended
 
 No type changes: the revision of `translator-contract` moves to 1bfe083.

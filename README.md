@@ -2,7 +2,7 @@
 
 The Communication Nexus's meta wire contract: its configuration, set one value at a time, and the readout of what is recorded. The programs each call is made through are none of these: the translator is tuned to them, on its own tuning socket.
 
-Every type is generated from `ethos/signal.ethos` by Ethos Zero 54.0.0 into `src/generated/signal.rs`; the `generated` check regenerates it and refuses a committed file that differs. `Faculty`, the faculty name alone `{ Role Domain }`, and `Diagnostic` are imported from `signal-communication-nexus`, and `Unobserved` from `nexus`.
+Every type is generated from `logos/signal.logos` by Logos Zero 55.0.0 into `src/generated/signal.rs`; the `generated` check regenerates it and refuses a committed file that differs. `Faculty`, the faculty name alone `{ Role Domain }`, and `Diagnostic` are imported from `signal-communication-nexus`, and `Unobserved` from `nexus`.
 
 ## Inputs
 

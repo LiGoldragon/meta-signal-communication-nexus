@@ -508,7 +508,7 @@ rec {
       };
       "meta-signal-communication-nexus" = rec {
         crateName = "meta-signal-communication-nexus";
-        version = "0.11.1";
+        version = "0.12.0";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "meta_signal_communication_nexus";
@@ -1065,13 +1065,13 @@ rec {
       };
       "signal-communication-nexus" = rec {
         crateName = "signal-communication-nexus";
-        version = "0.10.1";
+        version = "0.11.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-communication-nexus";
-          rev = "a253f5fe02c69587e308894e763197e437f09d16";
-          sha256 = "189737csws8rz3jjvmbcij4hf12hhk088lp3y4cv0i6vc22ypa0k";
+          rev = "7c8fbea1e5e4cd780034de98f0c3e0994ef7397d";
+          sha256 = "1k1510p3f8n03bhpdqq1ihhngk9d03s4610lnz3phl7p7avw9n9l";
         };
         libName = "signal_communication_nexus";
         dependencies = [

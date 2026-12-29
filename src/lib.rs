@@ -12,5 +12,5 @@ mod generated {
 
 pub use generated::signal::*;
 
-/// The contract’s authored Ethos.
-pub const ETHOS: &str = include_str!("../ethos/signal.ethos");
+/// The contract’s authored Logos.
+pub const LOGOS: &str = include_str!("../logos/signal.logos");

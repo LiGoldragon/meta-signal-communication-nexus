@@ -1,9 +1,9 @@
 {
   description = "The Communication Nexus's configuration vocabulary, set one value at a time.";
   inputs.base.url = "git+https://github.com/LiGoldragon/build-base?ref=refs/heads/main&rev=a019d3d7daedec5f799fbd11ec85b432a36eb15a";
-  inputs.ethos.url = "git+https://github.com/LiGoldragon/ethos-zero?ref=refs/heads/main&rev=75fa8a10689914efbead641e12c85e787e719a79";
-  inputs.ethos.inputs.base.follows = "base";
-  outputs = { self, base, ethos }: base.lib.workspaceOutputs {
+  inputs.logos.url = "git+https://github.com/LiGoldragon/logos-zero?ref=refs/heads/main&rev=750804a0b434367d558c5fd5ab0a198effc6ccd2";
+  inputs.logos.inputs.base.follows = "base";
+  outputs = { self, base, logos }: base.lib.workspaceOutputs {
     cargoNix = ./Cargo.nix;
     extraChecks = { pkgs, toolchain, ... }: {
       fmt = pkgs.runCommand "meta-signal-communication-nexus-fmt" { nativeBuildInputs = [ toolchain ]; } ''
@@ -11,12 +11,12 @@
         touch "$out"
       '';
       generated = pkgs.runCommand "meta-signal-communication-nexus-generated" {
-        nativeBuildInputs = [ ethos.packages.${pkgs.stdenv.hostPlatform.system}.ethos-zero ];
+        nativeBuildInputs = [ logos.packages.${pkgs.stdenv.hostPlatform.system}.logos-zero ];
         configuration = ./checks/configuration;
       } ''
-        # The generator reads its limits from $XDG_CONFIG_HOME/nexus/ethos-zero.datom.
+        # The generator reads its limits from $XDG_CONFIG_HOME/nexus/logos-zero.datom.
         export XDG_CONFIG_HOME="$configuration"
-        ethos-zero "Generate.{ [ ${./ethos}/signal.ethos ] $PWD/generated }"
+        logos-zero "Generate.{ [ ${./logos}/signal.logos ] $PWD/generated }"
         diff -u ${./src/generated/signal.rs} generated/signal.rs
         touch "$out"
       '';
